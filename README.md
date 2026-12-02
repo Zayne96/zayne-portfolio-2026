@@ -1,4 +1,4 @@
-# Zayne Rodel — Portfolio 2026
+# Zayne Rodel Portfolio 2026
 
 Prototype build of the portfolio site.
 
