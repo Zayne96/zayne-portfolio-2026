@@ -48,7 +48,8 @@ button[data-lb]{width:100%;box-sizing:border-box}
 header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 40px;mix-blend-mode:difference;color:#EBEAE1}
 header .mk{display:flex;align-items:center;gap:12px}
 header .mk svg{width:26px;height:29px;fill:#EBEAE1}
-header nav{display:flex;gap:26px;flex-wrap:wrap}
+header nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+@media (max-width:1280px){header .clk{display:none}}
 header nav a{position:relative}
 header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ez)}
 header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
@@ -70,6 +71,7 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .iso .edge{position:absolute;background:linear-gradient(#B98E5C,#8E6A41);outline:1px solid rgba(11,11,10,.45);outline-offset:-1px}
 .iso .ex{position:absolute;inset:0;transform-style:preserve-3d}
 .iso .lc{opacity:0}
+.iso .dsc{filter:drop-shadow(0 5px 3px rgba(11,11,10,.28))}
 .iso .tag{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:1px solid var(--red);border-radius:50%;background:var(--paper);color:var(--red);display:grid;place-items:center;font:500 12px 'JetBrains Mono',monospace}
 .iso .lead{position:absolute;width:0;border-left:1px dashed var(--red);transform-origin:0 0;opacity:.9}
 .legend{position:absolute;left:40px;top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:40px;z-index:2;width:min(24vw,330px)}
@@ -157,12 +159,10 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .swatches button .m{color:var(--grey)}
 .swatches button[aria-pressed=true]{color:var(--red);padding-left:10px}
 .swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(11,11,10,.25)}
-.rack{position:relative;width:min(100%,78vh);aspect-ratio:1;margin:0 auto}
-.rack canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 28px 26px rgba(11,11,10,.2))}
-.rack .hanger{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.rack .hanger path{fill:none;stroke:#2A2A27;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.rack .fb{position:absolute;inset:16% 22%;width:56%;display:none}
-.rack.nogl canvas{display:none}.rack.nogl .fb{display:block}
+.rack{position:relative;width:min(100%,80vh);aspect-ratio:1;margin:0 auto}
+.swing{position:absolute;inset:0;transform-origin:50% 7%;filter:drop-shadow(0 30px 28px rgba(11,11,10,.18));will-change:transform}
+.swing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s var(--ez)}
+.swing img.on{opacity:1}
 .rack .hint{position:absolute;right:0;bottom:-8px;color:var(--grey)}
 .worn{padding:10vh 40px 12vh}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px;border-bottom:1px solid currentColor;padding-bottom:18px}
@@ -197,6 +197,31 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .nl:hover img{transform:translateY(calc(-100% + 440px))}
 .nl figcaption{padding-top:10px;min-height:44px;font-size:14px;line-height:1.35}
 .more{display:grid;grid-template-columns:1.1fr .8fr 1fr;gap:24px;margin-top:56px;align-items:start}
+/* ---------- chapter sub-blocks ---------- */
+.subhd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 24px;padding:4vh 40px 4vh}
+.subhd .kick{grid-column:1/-1}.subhd p:not(.kick){grid-column:1/7;margin:0;font-size:18px}
+.proj{padding:2vh 40px 4vh}
+.proj .sh{border-color:#34332F}
+.ag4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ag4 .el{grid-column:1/-1;background:#fff;padding:12px}
+.ag4 button{all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;overflow:hidden}
+.ag4 button:not(.el) img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s var(--ez)}
+.ag4 button:hover img{transform:scale(1.03)}
+.ag4 figure{margin:0}.ag4 figcaption{padding-top:8px;color:#8F8D84;font-size:14px}
+.flashband{padding-bottom:4vh}
+.webs{position:relative;z-index:2;background:var(--paper);border-top:1px solid var(--ink);padding-bottom:12vh}
+.wrows{padding:0 40px;border-top:1px solid var(--ink);margin:0 40px}
+.wrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--hair);align-items:center}
+.wrow .shot{display:block;position:relative;aspect-ratio:16/10;border:1px solid var(--ink);background:#fff;overflow:hidden}
+.wrow .shot .chrome{height:24px;border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--deep)}
+.wrow .shot .chrome i{width:7px;height:7px;border-radius:50%;border:1px solid var(--ink)}
+.wrow .shot img{position:absolute;left:0;top:24px;width:100%;height:calc(100% - 24px);object-fit:cover;object-position:top;transition:transform 1.2s var(--ez)}
+.wrow .shot:hover img{transform:scale(1.03)}
+.wrow .shot .ph,.site .frame .vp>a>.ph{position:absolute;left:0;right:0;top:24px;bottom:0;display:grid;place-items:center;color:var(--grey);background:repeating-linear-gradient(-45deg,transparent 0 10px,rgba(11,11,10,.03) 10px 11px)}
+.site .frame .vp>a{position:absolute;inset:0;display:block}.site .frame .vp>a>.ph{top:0}
+.wrow h3{margin:0 0 10px;font-size:clamp(34px,3.6vw,60px);letter-spacing:-.04em;line-height:.95;font-weight:500}
+.wrow p{margin:0 0 16px;font-size:18px;max-width:520px}
+.wrow .acts{display:flex;gap:10px;flex-wrap:wrap}
 /* ---------- Tiger's Milk chapter ---------- */
 .tm{position:relative;z-index:2;background:var(--night);color:var(--paper)}
 .tm .chop .facts b{color:var(--paper)}.tm .chop .facts span{color:#8F8D84}
@@ -355,7 +380,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  #nm{left:16px;top:12vh}#ihand{right:4vw;top:auto;bottom:30vh;width:44vw}.ilede{right:18px;bottom:150px;font-size:26px}.clk{display:none}.imeta{left:18px;right:18px;gap:6px 18px;max-width:none;bottom:24px}.iscroll{display:none}.vidwrap .cap{left:18px;right:18px;bottom:24px}.isowrap{left:50%;top:44%;width:86vw}.legend{top:auto;bottom:20px;transform:none;left:18px;right:18px;width:auto;flex-direction:row;gap:10px}.legend li{grid-template-columns:1fr}.legend .n{display:none}.legend b{font-size:13px}.legend .dim{display:none}.isonote{display:none}.isohd{left:18px;right:18px;top:64px}
  .prof,.chop,.about{padding-left:18px;padding-right:18px}.prof h2,.prof .lede,.prof .acts,.prof .facts,.chop h2,.chop .lede,.about .phil,.about .bio,.tl,.tools{grid-column:1/-1}.tl{grid-row:auto}
  .card{padding:66px 12px 12px}.card .in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:14px}.card .ds{display:none}.card .tb{display:none}
- .work .intro,.disc,.crumbs,.worn,.lz-sec,.flash,.walls,.bench,.td{padding-left:18px;padding-right:18px}
+ .work .intro,.disc,.crumbs,.worn,.lz-sec,.flash,.walls,.bench,.td,.subhd,.proj{padding-left:18px;padding-right:18px}.subhd p:not(.kick){grid-column:1/-1}.ag4{grid-template-columns:1fr 1fr}.wrows{margin:0 18px;padding:0}.wrow{grid-template-columns:1fr}
  .tee{grid-template-columns:1fr;padding:0 18px 8vh}.wcols{grid-template-columns:1fr 1fr}.wcol:nth-child(3){display:none}
  .wall{grid-template-columns:1fr 1fr}.nls{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-template-columns:1fr}
  .wl{grid-template-columns:1fr}.bench{grid-template-columns:1fr}
@@ -375,11 +400,11 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
 
 <header class="m">
  <a class="mk" href="#top" aria-label="Zayne Rodel, back to top"><svg viewBox="0 0 535 600" aria-hidden="true"><use href="#hand"/></svg><span>Zayne Rodel</span></a>
- <nav aria-label="Sections"><a href="#work">Work</a><a href="#apparel">Apparel</a><a href="#tigers-milk">Tiger's Milk</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <nav aria-label="Sections"><a href="#work">Work</a><a href="#spatial">Spatial &amp; Murals</a><a href="#graphic">Graphic Art &amp; Illustration</a><a href="#web">Web</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  <span class="clk">Cape Town <span id="clock">--:--</span></span>
  <button class="menu m" type="button" id="menu" aria-expanded="false" aria-controls="mnav">Menu</button>
 </header>
-<nav class="mnav" id="mnav" aria-label="Sections"><button class="m" type="button" id="mclose">Close</button><a href="#work">Work</a><a href="#apparel">Apparel</a><a href="#tigers-milk">Tiger's Milk</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="mnav" id="mnav" aria-label="Sections"><button class="m" type="button" id="mclose">Close</button><a href="#work">Work</a><a href="#spatial">Spatial &amp; Murals</a><a href="#graphic">Graphic Art &amp; Illustration</a><a href="#web">Web</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 
 <main id="top">
 <section id="open" aria-label="Introduction">
@@ -389,7 +414,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
   <div class="isowrap" id="isowrap"><div class="iso" id="iso"><div class="isoz" id="isoz">
    <div class="ly l0"><div class="edge eb"></div><div class="edge er"></div><img src="img/tl-base.jpg" alt="Base layer: contour-cut vinyl world map on oak wall panels" width="2300" height="1036"><span class="tag" style="left:6%;top:88%">3</span></div>
    <div class="ly l1"><img src="img/tl-ribbons.webp" alt="Middle layer: contour-cut vinyl ribbons in Agoda colours" width="2300" height="1036"><span class="tag" style="left:96%;top:16%">2</span></div>
-   <div class="ly l2"><div class="ex"><img class="th" src="img/tl-discs.webp" alt="" style="filter:brightness(.55)" width="2300" height="1036"><img class="th" src="img/tl-discs.webp" alt="" style="filter:brightness(.7)" width="2300" height="1036"><img src="img/tl-discs.webp" alt="Top layer: acrylic discs on standoffs" width="2300" height="1036"></div><span class="tag" style="left:4%;top:12%">1</span></div>
+   <div class="ly l2"><img class="dsc" src="img/tl-discs.webp" alt="Top layer: acrylic discs on standoffs" width="2300" height="1036"><span class="tag" style="left:4%;top:12%">1</span></div>
    <div class="ly lc"><img src="img/tl-complete.jpg" alt="The complete timeline artwork, assembled" width="2300" height="1036"></div>
   </div></div></div>
   <ol class="legend">
@@ -407,7 +432,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
   <h1 id="nm" aria-label="Zayne Rodel"><span class="ln">Zayne</span><span class="ln">Rodel</span></h1>
   <div id="ihand" aria-hidden="true"><svg id="ihandsvg" viewBox="0 0 535 600"><g class="base"></g><g class="trace"></g></svg></div>
   <p class="ilede">I design it.<br>Then I build it.</p>
-  <div class="imeta m"><span><b>Designer &amp; Webflow developer</b></span><span>INhouse Design Studio</span><span>Apparel · Spatial graphics · Illustration · Web · 3D</span><span>Cape Town · since 2016</span></div>
+  <div class="imeta m"><span><b>Designer &amp; Webflow developer</b></span><span>Inhouse Design Studio</span><span>Spatial · Graphic art &amp; illustration · Web · 3D</span><span>Cape Town · since 2016</span></div>
   <span class="iscroll m">Scroll ↓</span>
  </div>
 </section>
@@ -415,7 +440,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
 <section class="prof" id="profile" aria-label="Profile">
  <p class="kick m">Profile</p>
  <h2 class="hx">Ten years of making things people wear, walk past <em>and click through.</em></h2>
- <p class="lede">I'm a designer and developer in Cape Town. I spent eight years as the in-house graphic artist for an adventure apparel brand, and now design spatial graphics, illustration, publications and Webflow sites at INhouse Design Studio. I take work from the first sketch to the fabrication drawing, the painted wall or the live site.</p>
+ <p class="lede">I'm a designer and developer in Cape Town. I spent eight years as the in-house graphic artist for an adventure apparel brand, and now design spatial graphics, illustration, publications and Webflow sites at Inhouse Design Studio. I take work from the first sketch to the fabrication drawing, the painted wall or the live site.</p>
  <div class="acts"><a class="btn solid" href="#work">Selected work ↓</a><a class="btn" href="#about">Experience</a><a class="btn" href="mailto:zayne.rodel@gmail.com">Email me</a></div>
  <div class="facts m">
   <div><b>10</b><span>Years in design · since 2016</span></div>
@@ -430,14 +455,39 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <div id="cards"></div>
 </section>
 
-<section class="lz" id="apparel" aria-label="Adventure apparel graphics, Lizzard and Lizzy, 2016 to 2024">
+<section class="tm" id="spatial" aria-label="Spatial graphics and murals">
  <div class="chop">
-  <p class="kick m">Chapter — Lizzard &amp; Lizzy Adventure Apparel · Graphic artist · 2016–2024</p>
-  <h2 class="hx">Adventure apparel<br><em>graphics.</em></h2>
-  <p class="lede">Eight years as the in-house graphic artist for Lizzard and its sister brand Lizzy. I drew the T-shirt prints, swimwear and boardshort repeats, and badges, then made the tech packs, packaging, catalogues and newsletters that took each range to market, working with production teams and offshore suppliers.</p>
-  <div class="facts m"><span><b>Prints</b> · tees, back prints, badges</span><span><b>Repeats</b> · swimwear, boardshorts</span><span><b>Tech packs</b> · caps, gloves, bags</span><span><b>Packaging</b> · boxes, label packs, hangtags</span><span><b>Market</b> · catalogues, newsletters, expo</span><a class="btn" href="#/apparel">Full scope of the role</a></div>
+  <p class="kick m">Discipline 01 — Spatial graphics &amp; murals</p>
+  <h2 class="hx">Spatial graphics<br><em>&amp; murals.</em></h2>
+  <p class="lede" style="color:#C9C7BC">Graphics at the scale of a building: timeline walls, anchor walls, artwork series and murals. I draw them, document them for fabrication and installation, and where the brief allows, paint them by hand.</p>
+  <div class="facts m"><span><b>Agoda One Bangkok</b> · Inhouse</span><span><b>Tiger's Milk, Kloof Street</b> · Inhouse</span><span><b>Fabrication drawings</b> · specs · elevations</span><span><b>18.4 m²</b> painted by hand</span></div>
  </div>
+ <div class="proj">
+  <div class="sh"><div><p class="kick m" style="margin:0 0 14px">Agoda One Bangkok · Inhouse Design Studio · 2026</p><h3 class="hx">Walls that tell the story</h3></div><a class="btn" href="#/agoda">Agoda case study →</a></div>
+  <div class="ag4" id="ag4"></div>
+ </div>
+ <div class="walls" id="walls">
+  <div class="sh" style="margin-bottom:0;border:0"><div><p class="kick m" style="margin:0 0 14px">Tiger's Milk, Kloof Street · Inhouse Design Studio · for Life &amp; Brand · 2026</p><h3 class="hx">From layout to wall</h3></div><a class="btn" href="#/tigers-milk">Brief &amp; process →</a></div>
+ </div>
+ <div class="bench">
+  <button class="big" data-lb="tm-ph-0988.jpg|The ring bench|Designed and hand-painted by me, Tiger's Milk courtyard"><img src="img/tm-ph-0988.jpg" alt="The tiled ring bench around the courtyard tree" loading="lazy" width="640" height="480"></button>
+  <div class="side">
+   <p class="kick m">Object</p>
+   <h3 class="hx">The ring bench</h3>
+   <p>A circular bench around the courtyard tree. I designed it and painted the pattern across every panel by hand.</p>
+   <div class="pair"><button data-lb="tm-ph-0989.jpg|The ring bench|Designed and hand-painted by me"><img src="img/tm-ph-0989.jpg" alt="Ring bench, second view" loading="lazy" width="640" height="480"></button><button data-lb="tm-ph-0991.jpg|The ring bench and courtyard wall|Bench and mural, Tiger's Milk courtyard"><img src="img/tm-ph-0991.jpg" alt="Ring bench in front of the courtyard mural" loading="lazy" width="640" height="480"></button></div>
+  </div>
+ </div>
+</section>
 
+<section class="lz" id="graphic" aria-label="Graphic art and illustration">
+ <div class="chop">
+  <p class="kick m">Discipline 02 — Graphic art &amp; illustration</p>
+  <h2 class="hx">Graphic art<br><em>&amp; illustration.</em></h2>
+  <p class="lede">Most of my career has been drawing for print: eight years of prints, repeats and badges for an adventure apparel brand, then illustration and publications at Inhouse. I draw with production in mind, whether it's screen print on cotton, a foil print, a 74-page guide or a wall.</p>
+  <div class="facts m"><span><b>Lizzard &amp; Lizzy</b> · 2016–2024</span><span><b>Tiger's Milk flash sheet</b> · Inhouse</span><span><b>Agoda publications</b> · Inhouse</span><a class="btn" href="#/apparel">Lizzard &amp; Lizzy, full scope</a></div>
+ </div>
+ <div class="subhd"><p class="kick m">Lizzard &amp; Lizzy Adventure Apparel · Graphic artist · 2016–2024</p><p class="dim">T-shirt prints, swimwear and boardshort repeats, badges, tech packs, packaging, catalogues and newsletters, working with production teams and offshore suppliers.</p></div>
  <div class="tee">
   <div class="info">
    <p class="kick m">On the shirt</p>
@@ -445,20 +495,21 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
    <p id="swd">Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator &amp; Wacom.</p>
    <div class="swatches" role="group" aria-label="Choose a print">
     <button type="button" aria-pressed="true" data-i="0"><i style="background:#E4DCCB"></i><span>Stay Salty</span><span class="m">Lizzard</span></button>
-    <button type="button" aria-pressed="false" data-i="1"><i style="background:#F1EFE9"></i><span>Lizzard Motorcycles</span><span class="m">Lizzard</span></button>
-    <button type="button" aria-pressed="false" data-i="2"><i style="background:#1D1D1C"></i><span>Brave the Unknown</span><span class="m">Lizzard</span></button>
-    <button type="button" aria-pressed="false" data-i="3"><i style="background:#D9DBD0"></i><span>Lilac-breasted Roller</span><span class="m">Lizzy</span></button>
+    <button type="button" aria-pressed="false" data-i="1"><i style="background:#EFEEEA"></i><span>Lizzard Motorcycles</span><span class="m">Lizzard</span></button>
+    <button type="button" aria-pressed="false" data-i="2"><i style="background:#2A2A29"></i><span>Brave the Unknown</span><span class="m">Lizzard</span></button>
+    <button type="button" aria-pressed="false" data-i="3"><i style="background:#A9B19E"></i><span>Lilac-breasted Roller</span><span class="m">Lizzy</span></button>
    </div>
-   <p class="m dim" style="margin:0">Move across the shirt · it moves with you</p>
   </div>
   <div class="rack" id="rack">
-   <canvas id="teec" role="img" aria-label="The selected print on a T-shirt on a hanger"></canvas>
-   <svg class="hanger" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M500 92 C500 70 500 58 500 48 C500 22 524 10 542 22 C556 32 552 52 536 56"/><path d="M500 92 L268 124 Q248 128 262 134 L500 112 L738 134 Q752 128 732 124 Z"/></svg>
-   <img class="fb" id="teefb" src="img/lz-pr-crab.jpg" alt="Stay Salty print" width="1000" height="1000">
-   <span class="hint m">Original artwork · simulated garment</span>
+   <div class="swing" id="swing">
+    <img class="on" src="img/tee3d-crab.webp" alt="Stay Salty print on a natural T-shirt on a hanger" width="1200" height="1200">
+    <img src="img/tee3d-moto.webp" alt="Lizzard Motorcycles print on a white T-shirt on a hanger" loading="lazy" width="1200" height="1200">
+    <img src="img/tee3d-brave.webp" alt="Brave the Unknown print on a black T-shirt on a hanger" loading="lazy" width="1200" height="1200">
+    <img src="img/tee3d-roller.webp" alt="Lilac-breasted Roller print on a sage T-shirt on a hanger" loading="lazy" width="1200" height="1200">
+   </div>
+   <span class="hint m">Original artwork · 3D cloth mock-up</span>
   </div>
  </div>
-
  <div class="worn">
   <div class="sh"><h3 class="hx">Worn</h3><span class="m dim">Product photography · my prints and patterns in the wild</span></div>
   <div class="wcols" id="wcols"></div>
@@ -481,31 +532,28 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
    <figure class="fig"><img src="img/lz-flask.jpg" alt="Lizzard flask series packaging" loading="lazy" width="823" height="599"><figcaption class="m"><span>Flask series packaging</span><span>One system, every size</span></figcaption></figure>
   </div>
  </div>
-</section>
-
-<section class="tm" id="tigers-milk" aria-label="Tiger's Milk, Kloof Street">
- <div class="chop">
-  <p class="kick m">Chapter — Tiger's Milk, Kloof Street · for Life &amp; Brand at INhouse Design Studio</p>
-  <h2 class="hx">Drawn like flash.<br><em>Painted by hand.</em></h2>
-  <p class="lede" style="color:#C9C7BC">A rock-bar's artwork drawn in the style of a tattoo flash sheet, then laid out to scale on three walls and painted on site. I drew every piece, made the surface layouts and paint specs, and painted the walls, plus a ring bench in the courtyard that I designed and hand-painted myself.</p>
-  <div class="facts m"><span><b>16</b> flash pieces</span><span><b>3</b> walls · entrance, DJ booth, courtyard</span><span><b>18.4 m²</b> painted by hand</span><span><b>1</b> ring bench</span><a class="btn" href="#/tigers-milk">Brief &amp; process</a></div>
- </div>
+ <div class="tm flashband">
+  <div class="subhd" style="padding-top:12vh"><p class="kick m">Tiger's Milk, Kloof Street · Illustration · Inhouse Design Studio · 2026</p><p style="color:#C9C7BC">A rock-bar identity drawn like a tattoo flash sheet: sixteen pieces for the walls, menus and merch.</p></div>
  <div class="flash">
   <div class="sh"><h3 class="hx">The flash sheet</h3><span class="m dim">Two artwork batches · drawn for the walls, menus and merch</span></div>
   <div class="fgrid" id="fgrid"></div>
  </div>
- <div class="walls" id="walls">
-  <div class="sh" style="margin-bottom:0;border:0"><h3 class="hx">From layout to wall</h3><span class="m dim">Surface layouts at scale → painted on site</span></div>
  </div>
- <div class="bench">
-  <button class="big" data-lb="tm-ph-0988.jpg|The ring bench|Designed and hand-painted by me, Tiger's Milk courtyard"><img src="img/tm-ph-0988.jpg" alt="The tiled ring bench around the courtyard tree" loading="lazy" width="640" height="480"></button>
-  <div class="side">
-   <p class="kick m">Object</p>
-   <h3 class="hx">The ring bench</h3>
-   <p>A circular bench around the courtyard tree. I designed it and painted the pattern across every panel by hand.</p>
-   <div class="pair"><button data-lb="tm-ph-0989.jpg|The ring bench|Designed and hand-painted by me"><img src="img/tm-ph-0989.jpg" alt="Ring bench, second view" loading="lazy" width="640" height="480"></button><button data-lb="tm-ph-0991.jpg|The ring bench and courtyard wall|Bench and mural, Tiger's Milk courtyard"><img src="img/tm-ph-0991.jpg" alt="Ring bench in front of the courtyard mural" loading="lazy" width="640" height="480"></button></div>
-  </div>
+ <div class="lz-sec">
+  <div class="sh"><div><p class="kick m" style="margin:0 0 14px">Agoda One Bangkok · Publication design · Inhouse Design Studio</p><h3 class="hx">Playbook &amp; fit-out guide</h3></div><a class="btn" href="#/agoda">Agoda case study →</a></div>
+  <div class="strip" id="pubs"></div>
+  <span class="m dim">Scroll sideways · click to enlarge</span>
  </div>
+</section>
+
+<section class="webs" id="web" aria-label="Web design and build">
+ <div class="chop">
+  <p class="kick m">Discipline 03 — Web design &amp; build</p>
+  <h2 class="hx">Web design<br><em>&amp; build.</em></h2>
+  <p class="lede">I design the site and then build it myself in Webflow: layout, type, interactions, responsive behaviour and a CMS the client can run. Four related businesses at Inhouse, plus site management for Garage Door Solutions in Jersey.</p>
+  <div class="facts m"><span><b>4</b> sites, design &amp; build</span><span><b>Webflow</b> · CMS · interactions</span><span><b>Brand</b> · Soft&amp;Co identity &amp; deck</span><a class="btn" href="#/websites">Live previews →</a></div>
+ </div>
+ <div class="wrows" id="wrows"></div>
 </section>
 
 <section class="td" id="three-d" aria-label="3D and motion">
@@ -514,10 +562,6 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <div class="row"><p>A 130-module split-flap display for Agoda, the anchor piece, and flip-disc pattern sets: each one modelled part by part so it can be inspected, animated and built.</p><span class="m">Split-flap · Flip-disc · Anchor piece</span></div>
 </section>
 
-<section class="disc" id="disc">
- <p class="kick m">Index of disciplines</p>
- <ul id="dl"></ul>
-</section>
 
 <section class="about" id="about" aria-label="Experience">
  <p class="kick m">About &amp; experience</p>
@@ -525,7 +569,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <p class="bio">I started as a graphic artist in fashion, where a print had to survive screen, fabric and a production line before anyone saw it. That habit stayed: I think about how a thing is made while I'm designing it. Today that means fabrication drawings for a three-section timeline wall, a mural I paint myself, or a Webflow build I hand over with a CMS the client can run. I keep learning on purpose, lately in 3D and motion, and I look for work that asks for both the idea and the execution.</p>
  <div class="tools m"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>Procreate</span><span>Wacom</span><span>Figma</span><span>Webflow</span><span>Blender</span><span>Repeat &amp; pattern</span><span>Tech packs</span><span>Fabrication drawings</span><span>Hand painting</span></div>
  <ol class="tl">
-  <li><span class="m">Now</span><div><b>Designer &amp; developer · INhouse Design Studio</b><span class="r">Spatial graphics, illustration, publications, brand and Webflow sites. Agoda One Bangkok, Tiger's Milk, Soft&amp;Co, Insitu, Altura.</span></div></li>
+  <li><span class="m">Now</span><div><b>Designer &amp; developer · Inhouse Design Studio</b><span class="r">Spatial graphics, illustration, publications, brand and Webflow sites. Agoda One Bangkok, Tiger's Milk, Soft&amp;Co, Insitu, Altura.</span></div></li>
   <li><span class="m">2024–25</span><div><b>Designer · Garage Door Solutions, Jersey</b><span class="r">Monthly design and social media packages; Webflow site design and management.</span></div></li>
   <li><span class="m">2016–24</span><div><b>Graphic artist · Lizzard &amp; Lizzy Adventure Apparel</b><span class="r">Apparel prints and repeats, tech packs, packaging, catalogues, newsletters, seasonal branding, studio product photography.</span></div></li>
   <li><span class="m">2019–20</span><div><b>Freelance · Power Esports, Saudi Arabia</b><span class="r">Brand identity update, merch, posters and stream assets.</span></div></li>
@@ -545,7 +589,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <a class="big" href="mailto:zayne.rodel@gmail.com">zayne.rodel@gmail.com</a>
  <div class="rw">
   <div class="m" style="display:flex;gap:28px;flex-wrap:wrap"><a href="https://www.instagram.com/zayne_rodel/" target="_blank" rel="noopener">Instagram ↗</a><a href="#top">Back to top ↑</a></div>
-  <div class="tb m"><span>Project</span><span>Portfolio</span><span>Drawn &amp; built by</span><span>Zayne Rodel</span><span>Rev</span><span>2026 · 07</span></div>
+  <div class="tb m"><span>Project</span><span>Portfolio</span><span>Drawn &amp; built by</span><span>Zayne Rodel</span><span>Rev</span><span>Beta · 2026</span></div>
  </div>
  <p class="m" style="margin:28px 0 0;color:#6E6C63">© 2026 Zayne Rodel. All work shown is the property of its respective owners and is displayed for portfolio purposes only. Not for reuse or reproduction.</p>
 </footer>
@@ -564,13 +608,12 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DIM={"ag-dd3.jpg":[1300,920],"lz-pr-crab.jpg":[1000,1000],"ag-fs5.jpg":[1300,920],"lz-flyer.jpg":[1100,1100],"tm-ph-0874.jpg":[768,1024],"lz-ph-towel.jpg":[1000,1403],"lz-ph-backprint.jpg":[900,1358],"card-softco.jpg":[1600,725],"agoda-0011.jpg":[1800,1200],"ag-fo21.jpg":[1300,913],"tm-ph-0985.jpg":[640,480],"ag-fab2.jpg":[1500,281],"sc-dk-07.jpg":[1400,788],"agoda-0041.jpg":[1600,1067],"tm-ph-0979.jpg":[768,1024],"tee-map.png":[1024,1024],"lzy-pr-palm.jpg":[1000,1000],"ag-fo1.jpg":[1300,913],"bc-powr-caps.jpg":[1000,1393],"elev-anchor-l27.jpg":[2000,712],"sc-11.jpg":[1400,990],"ag-dg3.jpg":[1300,920],"lz-pr-nautical.jpg":[1000,1000],"tm-b1-01.jpg":[1100,677],"sc-dk-01.jpg":[1400,788],"bc-vegan.jpg":[1200,661],"bc-gizzu.jpg":[1100,733],"tee-roller.webp":[1024,1024],"sc-04.jpg":[1400,990],"tm-b2-1.jpg":[1100,578],"ag-pb1.jpg":[1300,913],"tm-b1-02.jpg":[1100,1100],"lzy-pr-protea.jpg":[1000,1000],"bc-bgr-team.jpg":[1100,645],"lz-logosheet.jpg":[891,1274],"tm-b1-05.jpg":[1100,578],"tm-ph-0987.jpg":[640,480],"bc-logos.jpg":[1200,700],"tm-ph-0989.jpg":[640,480],"agoda-0071.jpg":[1600,1067],"3d-splitflap.jpg":[1582,660],"ag-fo54.jpg":[1300,913],"ag-dg2.jpg":[1300,920],"lz-cat-2021.jpg":[759,887],"sc-01.jpg":[1400,990],"bc-voxly.jpg":[1120,394],"tl-discs.webp":[2300,1036],"tee-brave.webp":[1024,1024],"agoda-0046.jpg":[1600,1067],"tee-moto.webp":[1024,1024],"3d-flipdisc.jpg":[1600,858],"card-flipdot.jpg":[1488,738],"lz-pr-compass.jpg":[1000,1000],"bc-eleva.jpg":[1000,1000],"sc-06.jpg":[1400,990],"sc-10.jpg":[1400,990],"ag-fab7.jpg":[1500,922],"tm-b1-08.jpg":[1100,542],"lz-pr-character.jpg":[1000,1000],"ag-fo55.jpg":[1300,913],"lz-pr-moto.jpg":[1000,1000],"sc-dk-13.jpg":[1400,788],"lzy-pr-robin.jpg":[1000,1000],"ag-fab6.jpg":[1500,893],"lz-ph-flatlay.jpg":[1060,1600],"agoda-0086.jpg":[1600,1067],"tm-art-tiger-skull.jpg":[1400,747],"tm-b1-03.jpg":[1100,578],"bc-gds.jpg":[1200,675],"tm-ph-0994.jpg":[640,480],"ag-dd2.jpg":[1300,920],"tl-base.jpg":[2300,1036],"ag-pb7.jpg":[1300,913],"bc-camps.jpg":[1200,503],"lzy-pr-roller.jpg":[1000,1000],"lzy-pr-lynx.jpg":[1000,1000],"tl-ribbons.webp":[2300,1036],"lz-cat-a.jpg":[1800,615],"ag-fs4.jpg":[1300,920],"ag-ts5.jpg":[1300,920],"tm-ph-0981.jpg":[768,1024],"agoda-0094.jpg":[1800,1200],"ag-fo57.jpg":[1300,913],"tm-b2-6.jpg":[1100,578],"elev-timeline-l33.jpg":[1600,559],"ag-fab8.jpg":[1500,922],"lz-cat-c.jpg":[1800,615],"lz-ph-bluetee.jpg":[632,632],"tm-ph-0988.jpg":[640,480],"sc-dk-14.jpg":[1400,788],"tm-b2-5.jpg":[1100,639],"lz-pr-roadsters.jpg":[1000,1000],"tm-lay-main_entrance.jpg":[1278,541],"ag-pb13.jpg":[1300,913],"lzy-pr-crab.jpg":[1000,1000],"ag-fo59.jpg":[1300,913],"ag-pb5.jpg":[1300,913],"lzy-nl-summer.jpg":[620,1852],"lz-nl-repurpose.jpg":[620,1755],"lzy-ph-cap.jpg":[635,635],"tm-b1-07.jpg":[1100,753],"bc-harbour.jpg":[900,1200],"bc-recycle.jpg":[1200,695],"card-timeline.jpg":[1600,892],"tl-complete.jpg":[2300,1036],"bc-powr-jersey.jpg":[1000,1393],"lzy-ph-bikini2.jpg":[524,524],"ag-pb12.jpg":[1300,913],"sc-02.jpg":[1400,990],"lzy-nl-puffers.jpg":[620,1383],"bc-terrazzo.jpg":[924,713],"lzy-nl-splash.jpg":[620,1852],"sc-07.jpg":[1400,990],"sc-08.jpg":[1400,990],"lzy-pr-mountain.jpg":[1000,1000],"tm-art-hand.jpg":[1178,1309],"agoda-0066.jpg":[1800,1200],"lz-nl-arrivals.jpg":[620,1785],"sc-dk-09.jpg":[1400,788],"lz-pr-offgrid.jpg":[1000,1000],"lz-cat-b.jpg":[1800,616],"tm-ph-0991.jpg":[640,480],"tm-b2-4.jpg":[1100,578],"ag-pb3.jpg":[1300,913],"bc-brunch.jpg":[1200,945],"tm-lay-djbooth.jpg":[1741,511],"lzy-ph-bikini.jpg":[1000,1501],"tm-b1-09.jpg":[1100,1287],"lz-ph-shirt.jpg":[1000,1509],"tee-crab.webp":[1024,1024],"tm-b1-10.jpg":[1100,570],"lz-pr-brave.jpg":[1000,1000],"sc-dk-08.jpg":[1400,788],"bc-coffee.jpg":[700,891],"agoda-0061.jpg":[1800,1200],"ag-pb15.jpg":[1300,913],"tm-b1-04.jpg":[1100,578],"tm-b2-3.jpg":[1100,578],"lzy-pr-lotus.jpg":[1000,1000],"agoda-0026.jpg":[1600,1067],"tm-ph-0864.jpg":[768,1024],"lz-nl-hybrid.jpg":[620,1755],"tm-b2-2.jpg":[1100,990],"lzy-pr-sipping.jpg":[1000,1002],"lzy-pr-escape.jpg":[1000,1000],"sc-05.jpg":[1400,990],"tm-b1-06.jpg":[1100,578],"tm-ph-0908.jpg":[768,1024],"lzy-ph-tote.jpg":[1000,1500],"bc-court.jpg":[900,1265],"agoda-0091.jpg":[1600,1067],"bc-hermanus.jpg":[1000,1537],"lz-pr-ocean.jpg":[1000,1000],"bc-nocturnum.jpg":[1000,1500],"lzy-pr-africa.jpg":[1000,1000],"lz-flask.jpg":[823,599],"bc-gds-post.jpg":[1100,735],"lzy-pr-mermaid.jpg":[1000,1000],"ag-pb17.jpg":[1300,913],"pb-04.jpg":[1285,902],"tl-poster.jpg":[1600,892],"agoda-0036.jpg":[1600,1067],"ag-ts2.jpg":[1300,920],"sc-dk-02.jpg":[1400,788],"tm-lay-courtyard.jpg":[906,535]};
+const DIM={"ag-dd3.jpg":[1300,920],"lz-pr-crab.jpg":[1000,1000],"ag-fs5.jpg":[1300,920],"lz-flyer.jpg":[1100,1100],"tm-ph-0874.jpg":[768,1024],"lz-ph-towel.jpg":[1000,1403],"lz-ph-backprint.jpg":[900,1358],"card-softco.jpg":[1600,725],"agoda-0011.jpg":[1800,1200],"ag-fo21.jpg":[1300,913],"tm-ph-0985.jpg":[640,480],"ag-fab2.jpg":[1500,281],"sc-dk-07.jpg":[1400,788],"agoda-0041.jpg":[1600,1067],"tm-ph-0979.jpg":[768,1024],"tee3d-roller.webp":[1200,1200],"lzy-pr-palm.jpg":[1000,1000],"ag-fo1.jpg":[1300,913],"bc-powr-caps.jpg":[1000,1393],"elev-anchor-l27.jpg":[2000,712],"sc-11.jpg":[1400,990],"ag-dg3.jpg":[1300,920],"lz-pr-nautical.jpg":[1000,1000],"tm-b1-01.jpg":[1100,677],"sc-dk-01.jpg":[1400,788],"bc-vegan.jpg":[1200,661],"bc-gizzu.jpg":[1100,733],"sc-04.jpg":[1400,990],"tm-b2-1.jpg":[1100,578],"ag-pb1.jpg":[1300,913],"tm-b1-02.jpg":[1100,1100],"lzy-pr-protea.jpg":[1000,1000],"bc-bgr-team.jpg":[1100,645],"lz-logosheet.jpg":[891,1274],"tm-b1-05.jpg":[1100,578],"tm-ph-0987.jpg":[640,480],"bc-logos.jpg":[1200,700],"tm-ph-0989.jpg":[640,480],"agoda-0071.jpg":[1600,1067],"3d-splitflap.jpg":[1582,660],"ag-fo54.jpg":[1300,913],"ag-dg2.jpg":[1300,920],"lz-cat-2021.jpg":[759,887],"sc-01.jpg":[1400,990],"bc-voxly.jpg":[1120,394],"tl-discs.webp":[2300,1036],"agoda-0046.jpg":[1600,1067],"3d-flipdisc.jpg":[1600,858],"card-flipdot.jpg":[1488,738],"lz-pr-compass.jpg":[1000,1000],"bc-eleva.jpg":[1000,1000],"sc-06.jpg":[1400,990],"sc-10.jpg":[1400,990],"ag-fab7.jpg":[1500,922],"tm-b1-08.jpg":[1100,542],"tee3d-moto.webp":[1200,1200],"lz-pr-character.jpg":[1000,1000],"ag-fo55.jpg":[1300,913],"lz-pr-moto.jpg":[1000,1000],"sc-dk-13.jpg":[1400,788],"lzy-pr-robin.jpg":[1000,1000],"ag-fab6.jpg":[1500,893],"lz-ph-flatlay.jpg":[1060,1600],"agoda-0086.jpg":[1600,1067],"tm-art-tiger-skull.jpg":[1400,747],"tm-b1-03.jpg":[1100,578],"tee3d-brave.webp":[1200,1200],"bc-gds.jpg":[1200,675],"tm-ph-0994.jpg":[640,480],"ag-dd2.jpg":[1300,920],"tl-base.jpg":[2300,1036],"ag-pb7.jpg":[1300,913],"bc-camps.jpg":[1200,503],"lzy-pr-roller.jpg":[1000,1000],"lzy-pr-lynx.jpg":[1000,1000],"tl-ribbons.webp":[2300,1036],"lz-cat-a.jpg":[1800,615],"ag-fs4.jpg":[1300,920],"ag-ts5.jpg":[1300,920],"tm-ph-0981.jpg":[768,1024],"agoda-0094.jpg":[1800,1200],"ag-fo57.jpg":[1300,913],"tm-b2-6.jpg":[1100,578],"elev-timeline-l33.jpg":[1600,559],"ag-fab8.jpg":[1500,922],"lz-cat-c.jpg":[1800,615],"lz-ph-bluetee.jpg":[632,632],"tm-ph-0988.jpg":[640,480],"sc-dk-14.jpg":[1400,788],"tm-b2-5.jpg":[1100,639],"lz-pr-roadsters.jpg":[1000,1000],"tm-lay-main_entrance.jpg":[1278,541],"ag-pb13.jpg":[1300,913],"lzy-pr-crab.jpg":[1000,1000],"ag-fo59.jpg":[1300,913],"ag-pb5.jpg":[1300,913],"lzy-nl-summer.jpg":[620,1852],"lz-nl-repurpose.jpg":[620,1755],"lzy-ph-cap.jpg":[635,635],"tm-b1-07.jpg":[1100,753],"bc-harbour.jpg":[900,1200],"bc-recycle.jpg":[1200,695],"card-timeline.jpg":[1600,892],"tl-complete.jpg":[2300,1036],"bc-powr-jersey.jpg":[1000,1393],"lzy-ph-bikini2.jpg":[524,524],"ag-pb12.jpg":[1300,913],"sc-02.jpg":[1400,990],"lzy-nl-puffers.jpg":[620,1383],"bc-terrazzo.jpg":[924,713],"lzy-nl-splash.jpg":[620,1852],"sc-07.jpg":[1400,990],"sc-08.jpg":[1400,990],"lzy-pr-mountain.jpg":[1000,1000],"tee3d-crab.webp":[1200,1200],"agoda-0066.jpg":[1800,1200],"lz-nl-arrivals.jpg":[620,1785],"sc-dk-09.jpg":[1400,788],"lz-pr-offgrid.jpg":[1000,1000],"lz-cat-b.jpg":[1800,616],"tm-ph-0991.jpg":[640,480],"tm-b2-4.jpg":[1100,578],"ag-pb3.jpg":[1300,913],"bc-brunch.jpg":[1200,945],"tm-lay-djbooth.jpg":[1741,511],"lzy-ph-bikini.jpg":[1000,1501],"tm-b1-09.jpg":[1100,1287],"lz-ph-shirt.jpg":[1000,1509],"tm-b1-10.jpg":[1100,570],"lz-pr-brave.jpg":[1000,1000],"sc-dk-08.jpg":[1400,788],"bc-coffee.jpg":[700,891],"agoda-0061.jpg":[1800,1200],"ag-pb15.jpg":[1300,913],"tm-b1-04.jpg":[1100,578],"tm-b2-3.jpg":[1100,578],"lzy-pr-lotus.jpg":[1000,1000],"agoda-0026.jpg":[1600,1067],"tm-ph-0864.jpg":[768,1024],"lz-nl-hybrid.jpg":[620,1755],"tm-b2-2.jpg":[1100,990],"lzy-pr-sipping.jpg":[1000,1002],"lzy-pr-escape.jpg":[1000,1000],"sc-05.jpg":[1400,990],"tm-b1-06.jpg":[1100,578],"tm-ph-0908.jpg":[768,1024],"lzy-ph-tote.jpg":[1000,1500],"bc-court.jpg":[900,1265],"agoda-0091.jpg":[1600,1067],"bc-hermanus.jpg":[1000,1537],"lz-pr-ocean.jpg":[1000,1000],"bc-nocturnum.jpg":[1000,1500],"lzy-pr-africa.jpg":[1000,1000],"lz-flask.jpg":[823,599],"bc-gds-post.jpg":[1100,735],"lzy-pr-mermaid.jpg":[1000,1000],"ag-pb17.jpg":[1300,913],"tl-poster.jpg":[1600,892],"agoda-0036.jpg":[1600,1067],"ag-ts2.jpg":[1300,920],"sc-dk-02.jpg":[1400,788],"tm-lay-courtyard.jpg":[906,535]};
 const im=(f,alt,extra='')=>{const d=DIM[f]||[];return `<img src="img/${f}"${d[0]?` width="${d[0]}" height="${d[1]}"`:''} alt="${esc(alt)}" loading="lazy" ${extra}>`};
 const lbattr=(f,t,d)=>`data-lb="${esc(f+'|'+t+'|'+(d||''))}"`;
 const clk=()=>{try{$('#clock').textContent=new Date().toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'})}catch(e){}};clk();setInterval(clk,30000);
@@ -579,7 +622,7 @@ const clk=()=>{try{$('#clock').textContent=new Date().toLocaleTimeString('en-ZA'
 const W={
 agoda:{k:'Agoda · One Bangkok',t:'Agoda One Bangkok',img:'card-timeline.jpg',
  sum:"Graphics for Agoda's new office in One Bangkok: a layered timeline wall, anchor walls, artwork series and the publications that welcome staff and guide future fit-outs. I designed and documented the timeline piece end to end, from the artwork to the placement drawings, specs and fabrication pack.",
- meta:[['Client','Agoda'],['Location','One Bangkok, Thailand'],['Studio','INhouse Design Studio'],['My role','Graphic design · artwork · fabrication documentation · publication layout'],['Year','2026']],
+ meta:[['Client','Agoda'],['Location','One Bangkok, Thailand'],['Studio','Inhouse Design Studio'],['My role','Graphic design · artwork · fabrication documentation · publication layout'],['Year','2026']],
  hero:{v:'tl-loop.mp4',p:'tl-poster.jpg'},
  b:[
  {l:['01','The timeline piece'],p:["The company's milestones, told across a world map. The wall is built in three layers: a contour-cut vinyl world map on the oak panels, contour-cut vinyl ribbons in Agoda's colours over it, and acrylic discs on standoffs on top. I mapped the position and size of every disc against the doors and panel joints, then documented it so it could be fabricated and installed without guesswork."],
@@ -593,7 +636,7 @@ agoda:{k:'Agoda · One Bangkok',t:'Agoda One Bangkok',img:'card-timeline.jpg',
   g:{c:2,i:[['ag-dg2.jpg','Digital graphic story · elevation'],['ag-dg3.jpg','Digital graphic story · elevation'],['ag-ts2.jpg',"Traveller's sketchbook · elevation"],['ag-ts5.jpg',"Traveller's sketchbook · elevation"],['ag-dd2.jpg','Digital data piece'],['ag-dd3.jpg','Digital data piece · elevation'],['ag-fs4.jpg','Fabric story, Jim Thompson'],['ag-fs5.jpg','Fabric story · artwork'],['agoda-0036.jpg','Framed series, installed'],['agoda-0041.jpg','Collab area with wall graphics']]}},
  {l:['04','Publications'],p:['The One Bangkok employee playbook, which walks staff from arrival to their desk, and the 74-page workplace fit-out guide that sets the standards for every future Agoda office.'],strip:[['ag-pb1.jpg','Playbook · cover'],['ag-pb3.jpg','Getting here'],['ag-pb5.jpg','Finding your way'],['ag-pb7.jpg','Find your workspace'],['ag-pb12.jpg','Beyond workstations'],['ag-pb13.jpg','Wellness spaces'],['ag-pb15.jpg','Agoda Bridge Café'],['ag-pb17.jpg','Sustainability'],['ag-fo1.jpg','Fit-out guide · cover'],['ag-fo21.jpg','Meeting room planning'],['ag-fo54.jpg','Agoda design language'],['ag-fo55.jpg','Art & murals'],['ag-fo57.jpg','Wayfinding & facility signage'],['ag-fo59.jpg','Functional signage']]},
  {l:['05','Sustainability touchpoints'],p:['Small pieces with a job to do: a plaque for the reclaimed terrazzo tables, coffee-ground tags, recycling station guidance and shelf clips for the plant-based snacks.'],g:{c:4,i:[['bc-terrazzo.jpg','Reclaimed terrazzo plaque'],['bc-coffee.jpg','Powered by Coffee tag'],['bc-recycle.jpg','Recycling station guidance'],['bc-vegan.jpg','Plant-based shelf clip']]}},
- {l:['','Credits'],p:['Photography: INhouse Design Studio. Design and documentation produced at INhouse Design Studio for Agoda.']}
+ {l:['','Credits'],p:['Photography: Inhouse Design Studio. Design and documentation produced at Inhouse Design Studio for Agoda.']}
  ]},
 apparel:{k:'Lizzard & Lizzy · 2016–2024',t:'Lizzard & Lizzy',tri:['lz-ph-backprint.jpg','lzy-ph-bikini2.jpg','lz-ph-shirt.jpg'],
  sum:"Eight years as the in-house graphic artist for Lizzard & Lizzy Adventure Apparel. The role covered every place the brand's graphics ended up: on the garment, on the accessory, on the box, and in the campaign that sold it.",
@@ -604,11 +647,11 @@ apparel:{k:'Lizzard & Lizzy · 2016–2024',t:'Lizzard & Lizzy',tri:['lz-ph-back
  {l:['03','Worn'],g:{c:3,i:[['lzy-ph-bikini.jpg','Bikini print'],['lz-ph-flatlay.jpg','Boardshort & shirt repeat'],['lzy-ph-tote.jpg','Lizzy tote'],['lz-ph-towel.jpg','Cap & towel'],['lz-ph-bluetee.jpg','Lizzard tee'],['lzy-ph-cap.jpg','Lizzy cap']]}},
  {l:['04','Catalogues & print'],g:{c:1,i:[['lz-cat-a.jpg','Catalogue spreads'],['lz-cat-b.jpg','Catalogue spreads'],['lz-cat-c.jpg','Catalogue spreads']]}},
  {l:['','Campaign & packaging'],g:{c:3,i:[['lz-flyer.jpg','Flyer'],['lz-flask.jpg','Flask series packaging'],['lz-logosheet.jpg','Brand marks & badges']]}},
- {l:['','See it all'],p:['The full print wall, the product photography and the newsletters are on the homepage chapter.'],go:['#apparel','Go to the apparel chapter']}
+ {l:['','See it all'],p:['The full print wall, the product photography and the newsletters are on the homepage, under Graphic Art & Illustration.'],go:['#graphic','Go to Graphic Art & Illustration']}
  ]},
 'tigers-milk':{k:"Tiger's Milk · Kloof Street",t:"Tiger's Milk, Kloof Street",img:'tm-ph-0994.jpg',
  sum:"Life & Brand asked for artwork that would make the Kloof Street venue feel like a rock bar with a sense of humour. I answered with a tattoo-flash style set of drawings, then took them onto the walls myself.",
- meta:[['Client',"Tiger's Milk, via Life & Brand"],['Studio','INhouse Design Studio'],['My role','Illustration · surface layouts · on-site painting · ring bench'],['Year','2026']],
+ meta:[['Client',"Tiger's Milk, via Life & Brand"],['Studio','Inhouse Design Studio'],['My role','Illustration · surface layouts · on-site painting · ring bench'],['Year','2026']],
  b:[
  {l:['01','Process'],steps:[['Flash sheet','Sixteen drawings in two batches: skulls, tigers, guitars, the Kloof Street key tag, a cassette logotype'],['Surface layouts','Every wall measured, every piece placed at scale, with paint colours and surface texture specified'],['Approval','A sign-off sheet per wall so the client could approve, or ask for changes, before paint'],['Painted on site','Hand-painted in two colours on the textured black walls: 18.4 m² across three walls'],['Ring bench','Designed and hand-painted in the courtyard']]},
  {l:['02','The artwork'],g:{c:3,i:[['tm-b1-03.jpg','Tiger & skull'],['tm-b1-02.jpg','Corona bottle'],['tm-b1-09.jpg','Kloof Street 55'],['tm-b1-04.jpg','Drum kit'],['tm-b1-07.jpg','Guitar & pick'],['tm-b2-6.jpg','Cassette logotype']]}},
@@ -618,7 +661,7 @@ apparel:{k:'Lizzard & Lizzy · 2016–2024',t:'Lizzard & Lizzy',tri:['lz-ph-back
  ]},
 websites:{k:'Web · Webflow',t:'Websites',img:'',
  sum:"Four related businesses, each with its own site, designed and built by me in Webflow: layout, type, interactions, responsive behaviour and a CMS the client can run. Where a site allows it, the preview below is live: scroll inside it.",
- meta:[['Clients','INhouse · Soft&Co · Altura · Insitu'],['My role','Design and Webflow development, end to end'],['Includes','CMS · interactions · responsive · hand-over'],['Year','2025–2026']],
+ meta:[['Clients','Inhouse · Soft&Co · Altura · Insitu'],['My role','Design and Webflow development, end to end'],['Includes','CMS · interactions · responsive · hand-over'],['Year','2025–2026']],
  b:[{l:['01','Live sites'],sites:1},
  {l:['','Also'],p:['Garage Door Solutions, Jersey (2024–25): Webflow site design and ongoing management, alongside monthly design and social media packages.']}]},
 softco:{k:'Soft&Co · Brand · Web · Deck',t:'Soft&Co',img:'card-softco.jpg',
@@ -640,21 +683,18 @@ softco:{k:'Soft&Co · Brand · Web · Deck',t:'Soft&Co',img:'card-softco.jpg',
  ]}
 };
 const ORDER=['agoda','apparel','tigers-milk','websites','softco','3d'];
-const SITES=[['INhouse Design Studio','https://www.inhouse.ws','inhouse.ws','The studio’s own site: projects, services and team.'],['Soft&Co','https://www.softandco.co.za','softandco.co.za','Curated furniture and interiors, carrying the identity I designed.'],['Altura','https://alturaproperty.webflow.io','alturaproperty.webflow.io','A property business: listings-led layout with a CMS.'],['Insitu Architecture','https://insitu-e2cb33.webflow.io','insitu-e2cb33.webflow.io','An architecture practice: projects first, quiet type.']];
+const SITES=[['Inhouse Design Studio','https://www.inhouse.ws','inhouse.ws','The studio’s own site: projects, services and team.'],['Soft&Co','https://www.softandco.co.za','softandco.co.za','Curated furniture and interiors, carrying the identity I designed.'],['Altura','https://alturaproperty.webflow.io','alturaproperty.webflow.io','A property business: listings-led layout with a CMS.'],['Insitu Architecture','https://insitu-e2cb33.webflow.io','insitu-e2cb33.webflow.io','An architecture practice: projects first, quiet type.']];
 
 /* ================= project sheets on the homepage ================= */
 const P=[
- {s:'agoda',n:'01',t:'Agoda One Bangkok',img:'card-timeline.jpg',d:"Graphics for Agoda's new Bangkok office. The centrepiece is a timeline wall I mapped disc by disc, from layout to exploded views and fabrication drawings, plus anchor walls, artwork series and two publications.",tb:[['Client','Agoda'],['Studio','INhouse Design Studio'],['Scope','Spatial graphics · Publication'],['Year','2026']]},
- {s:'apparel',n:'02',t:'Lizzard & Lizzy',img:'lz-ph-backprint.jpg',d:'Eight years as the graphic artist behind two adventure apparel brands: prints, repeats, badges, accessories, packaging, catalogues and newsletters.',tb:[['Brands','Lizzard · Lizzy'],['Role','Graphic artist, in-house'],['Scope','Apparel · Accessories · Print · Marketing'],['Years','2016–2024']]},
- {s:'tigers-milk',n:'03',t:"Tiger's Milk, Kloof Street",img:'tm-art-tiger-skull.jpg',ct:1,dark:1,d:'A rock-bar identity drawn like a tattoo flash sheet, then painted by hand across the entrance arch, the DJ booth and the courtyard.',tb:[['Client','Life & Brand'],['Studio','INhouse Design Studio'],['Scope','Illustration · Murals · Ring bench'],['Year','2026']]},
- {s:'websites',n:'04',t:'Four sites, one designer-developer',sites:1,d:'INhouse, Soft&Co, Altura and Insitu: four related businesses, designed and built in Webflow by me.',tb:[['Clients','INhouse · Soft&Co · Altura · Insitu'],['Scope','Web design · Webflow build'],['Role','Design and development'],['Year','2025–2026']]},
- {s:'softco',n:'05',t:'Soft&Co',img:'card-softco.jpg',ct:1,bg:'#F8ECD4',d:'One client, three disciplines: the identity, the website that carries it, and the sales deck that sells it.',tb:[['Client','Soft&Co'],['Scope','Brand · Web · Deck'],['Built in','Webflow'],['Year','2026']]},
- {s:'3d',n:'06',t:'3D & motion',img:'card-flipdot.jpg',dark:1,d:'Split-flap and flip-disc displays and the Agoda anchor piece, modelled and animated in Blender, every part engineered to move like the real mechanism.',tb:[['Tools','Blender'],['Pieces','Split-flap · Flip-disc · Anchor piece'],['Year','2026']]}
+ {s:'agoda',n:'01',k:'Spatial graphics · Inhouse',t:'Agoda One Bangkok',img:'card-timeline.jpg',d:"Graphics for Agoda's new Bangkok office. The centrepiece is a timeline wall I mapped disc by disc, from layout to exploded views and fabrication drawings, plus anchor walls, artwork series and two publications.",tb:[['Client','Agoda'],['Studio','Inhouse Design Studio'],['Scope','Spatial graphics · Publication'],['Year','2026']]},
+ {s:'apparel',n:'02',k:'Graphic art · Lizzard & Lizzy',t:'Lizzard & Lizzy',img:'lz-ph-backprint.jpg',d:'Eight years as the graphic artist behind two adventure apparel brands: prints, repeats, badges, accessories, packaging, catalogues and newsletters.',tb:[['Brands','Lizzard · Lizzy'],['Role','Graphic artist, in-house'],['Scope','Apparel · Accessories · Print · Marketing'],['Years','2016–2024']]},
+ {s:'tigers-milk',n:'03',k:'Illustration & murals · Inhouse',t:"Tiger's Milk, Kloof Street",img:'tm-art-tiger-skull.jpg',ct:1,dark:1,d:'A rock-bar identity drawn like a tattoo flash sheet, then painted by hand across the entrance arch, the DJ booth and the courtyard.',tb:[['Client','Life & Brand'],['Studio','Inhouse Design Studio'],['Scope','Illustration · Murals · Ring bench'],['Year','2026']]},
+ {s:'websites',n:'04',k:'Web · Inhouse',t:'Four sites, one designer-developer',sites:1,d:'Inhouse, Soft&Co, Altura and Insitu: four related businesses, designed and built in Webflow by me.',tb:[['Clients','Inhouse · Soft&Co · Altura · Insitu'],['Scope','Web design · Webflow build'],['Role','Design and development'],['Year','2025–2026']]},
+ {s:'softco',n:'05',k:'Brand & web · Inhouse',t:'Soft&Co',img:'card-softco.jpg',ct:1,bg:'#F8ECD4',d:'One client, three disciplines: the identity, the website that carries it, and the sales deck that sells it.',tb:[['Client','Soft&Co'],['Scope','Brand · Web · Deck'],['Built in','Webflow'],['Year','2026']]},
+ {s:'3d',n:'06',k:'3D & motion · Inhouse',t:'3D & motion',img:'card-flipdot.jpg',dark:1,d:'Split-flap and flip-disc displays and the Agoda anchor piece, modelled and animated in Blender, every part engineered to move like the real mechanism.',tb:[['Tools','Blender'],['Pieces','Split-flap · Flip-disc · Anchor piece'],['Year','2026']]}
 ];
-$('#cards').innerHTML=P.map(p=>`<article class="card${p.dark?' dark':''}"><div class="in">${p.sites?`<div class="pic list"><div class="sites">${SITES.map((x,j)=>`<a href="${x[1]}" target="_blank" rel="noopener"><span class="m">0${j+1}</span><b>${esc(x[0])}</b><span class="m">${esc(x[2])} ↗</span></a>`).join('')}</div></div>`:`<a class="pic${p.ct?' ct':''}" href="#/${p.s}" data-cur="Open"${p.bg?` style="background:${p.bg}"`:''} aria-label="Open ${esc(p.t)}">${im(p.img,p.t)}</a>`}<div class="txt"><div><p class="kick m" style="margin:0 0 18px">${p.n} / 06</p><h3 class="hx">${esc(p.t)}</h3><p class="ds">${esc(p.d)}</p></div><div style="display:flex;flex-direction:column;gap:22px"><div class="tb m">${p.tb.map(r=>`<span>${esc(r[0])}</span><span>${esc(r[1])}</span>`).join('')}</div><a class="btn open" href="#/${p.s}">Open project →</a></div></div></div></article>`).join('');
-
-const D=[['Spatial graphics','agoda-0066.jpg','Agoda','#/agoda'],['Apparel graphics','lz-ph-backprint.jpg','Lizzard & Lizzy','#apparel'],['Illustration','tm-art-hand.jpg',"Tiger's Milk",'#tigers-milk'],['Publication','pb-04.jpg','Agoda playbook','#/agoda'],['Brand identity','card-softco.jpg','Soft&Co','#/softco'],['Murals & objects','tm-ph-0988.jpg','Ring bench','#/tigers-milk'],['Web design & build','','Four Webflow sites','#/websites'],['3D & motion','card-flipdot.jpg','Split-flap · Flip-disc','#/3d']];
-$('#dl').innerHTML=D.map((d,i)=>`<li><a href="${d[3]}" data-img="${d[1]?'img/'+d[1]:''}"><span class="m">${String(i+1).padStart(2,'0')}</span><span>${esc(d[0])}</span><span class="m dim">${esc(d[2])}</span></a></li>`).join('');
+$('#cards').innerHTML=P.map(p=>`<article class="card${p.dark?' dark':''}"><div class="in">${p.sites?`<div class="pic list"><div class="sites">${SITES.map((x,j)=>`<a href="${x[1]}" target="_blank" rel="noopener"><span class="m">0${j+1}</span><b>${esc(x[0])}</b><span class="m">${esc(x[2])} ↗</span></a>`).join('')}</div></div>`:`<a class="pic${p.ct?' ct':''}" href="#/${p.s}" data-cur="Open"${p.bg?` style="background:${p.bg}"`:''} aria-label="Open ${esc(p.t)}">${im(p.img,p.t)}</a>`}<div class="txt"><div><p class="kick m" style="margin:0 0 18px">${p.n} / 06 — ${esc(p.k)}</p><h3 class="hx">${esc(p.t)}</h3><p class="ds">${esc(p.d)}</p></div><div style="display:flex;flex-direction:column;gap:22px"><div class="tb m">${p.tb.map(r=>`<span>${esc(r[0])}</span><span>${esc(r[1])}</span>`).join('')}</div><a class="btn open" href="#/${p.s}">Open project →</a></div></div></div></article>`).join('');
 
 const B=[['bc-nocturnum.jpg','Nocturnum wine label','Packaging'],['bc-powr-jersey.jpg','Esports jersey','Power Esports · merch'],['bc-logos.jpg','Logo design','Six client marks'],['bc-gizzu.jpg','Power station box','Gizzu · packaging'],['bc-hermanus.jpg','Lager & pale ale labels','Hermanus Brewery'],['bc-powr-caps.jpg','Caps','Power Esports · merch'],['bc-eleva.jpg','Brand direction','Eleva'],['bc-gds-post.jpg','Social campaign','Garage Door Solutions · Jersey'],['bc-bgr-team.jpg','Social campaign','BGR · Jersey'],['bc-court.jpg','Court graphics','65 Ave St Charles · floor artwork'],['bc-terrazzo.jpg','Reclaimed terrazzo plaque','Agoda · sustainability'],['bc-harbour.jpg','Wave wall entrance','Harbour House'],['bc-coffee.jpg','Powered by Coffee tag','Agoda · sustainability'],['bc-camps.jpg','Entrance mural proposal',"Tiger's Milk Camps Bay"],['bc-recycle.jpg','Recycling station guidance','Agoda · sustainability'],['bc-voxly.jpg','Brand identity','Voxly'],['bc-vegan.jpg','Plant-based shelf clip','Agoda · sustainability'],['bc-brunch.jpg','Brunch menu','Menu design'],['bc-gds.jpg','25 years','Garage Door Solutions · Jersey']];
 $('#cgrid').innerHTML=B.map((b,i)=>`<button class="crumb" type="button" style="--t:${i%2?.8:-.8}deg" ${lbattr(b[0],b[1],b[2])}>${im(b[0],b[1]+', '+b[2])}<span class="c m"><span>${esc(b[1])}</span><span>${esc(b[2])}</span></span></button>`).join('');
@@ -706,10 +746,21 @@ const WL=[
 ];
 $('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div><button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button><div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
 
+/* ================= spatial: Agoda highlights; graphic: publications; web: site rows ================= */
+$('#ag4').innerHTML=[['elev-anchor-l27.jpg','"See the world for less" anchor wall · elevation, level 27','el'],['agoda-0094.jpg','See the world for less, as built',''],['agoda-0061.jpg','Bridging the world through travel',''],['agoda-0066.jpg','Creating connections through travel','']].map(x=>`<figure class="${x[2]?'wide':''}" style="${x[2]?'grid-column:1/-1':''}"><button type="button" class="${x[2]}" ${lbattr(x[0],x[1],'Agoda One Bangkok · Inhouse Design Studio')}>${im(x[0],x[1])}</button><figcaption>${esc(x[1])}</figcaption></figure>`).join('');
+$('#pubs').innerHTML=[['ag-pb1.jpg','Employee playbook · cover'],['ag-pb5.jpg','Finding your way'],['ag-pb7.jpg','Find your workspace'],['ag-pb13.jpg','Wellness spaces'],['ag-pb17.jpg','Sustainability'],['ag-fo1.jpg','Workplace fit-out guide · cover'],['ag-fo54.jpg','Agoda design language'],['ag-fo55.jpg','Art & murals'],['ag-fo57.jpg','Wayfinding & facility signage']].map(x=>`<figure><button type="button" ${lbattr(x[0],x[1],'Agoda One Bangkok · publication design')}>${im(x[0],x[1])}</button><figcaption>${esc(x[1])}</figcaption></figure>`).join('');
+$('#wrows').innerHTML=SITES.map((x,j)=>`<div class="wrow"><a class="shot" href="${x[1]}" target="_blank" rel="noopener" aria-label="Visit ${esc(x[0])}"><span class="chrome"><i></i><i></i><i></i></span><span class="ph m">${esc(x[2])}</span><img data-shot="${x[1]}" alt="${esc(x[0])} homepage" loading="lazy"></a><div><p class="kick m" style="margin:0 0 12px">0${j+1} · ${esc(x[2])}</p><h3>${esc(x[0])}</h3><p>${esc(x[3])}</p><p class="m dim">Design + Webflow build · CMS · interactions · responsive</p><div class="acts"><a class="btn" href="${x[1]}" target="_blank" rel="noopener">Visit site ↗</a>${x[0]==='Soft&Co'?'<a class="btn" href="#/softco">Identity &amp; deck →</a>':''}</div></div></div>`).join('');
+
+const loadShot=img=>{let n=0;const go=()=>{img.src=`https://s.wordpress.com/mshots/v1/${encodeURIComponent(img.dataset.shot)}?w=1440&h=900${n?'&r='+n:''}`};
+ img.style.opacity=0;img.addEventListener('load',()=>{if(img.naturalWidth<1000){if(++n<6)setTimeout(go,5000)}else{img.style.transition='opacity .6s';img.style.opacity=1}});img.addEventListener('error',()=>img.remove());go()};
+const shotObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){shotObs.unobserve(e.target);loadShot(e.target)}}),{rootMargin:'300px'});
+const watchShots=root=>root.querySelectorAll('img[data-shot]').forEach(i=>shotObs.observe(i));
+watchShots(document);
+
 /* ================= lightbox (every zoomable image) ================= */
 const lb=$('#lb'),lbi=$('#lbi');let lbLast=null,lbSet=[],lbIx=0;
 const showLb=()=>{const [f,t,d]=lbSet[lbIx].split('|');lbi.src='img/'+f;lbi.alt=t;$('#lbt').textContent=t;$('#lbb').textContent='';$('#lbd').textContent=d||'';const many=lbSet.length>1;$('#lbp').style.display=$('#lbn').style.display=many?'':'none'};
-const openLb=el=>{const scope=el.closest('.wall,.fgrid,.cgrid,.wcols,.walls,.gal,.strip,.bench,.cats')||document.body;lbSet=[...scope.querySelectorAll('[data-lb]')].filter(x=>!x.classList.contains('hide')).map(x=>x.dataset.lb);lbIx=Math.max(0,lbSet.indexOf(el.dataset.lb));showLb();lb.classList.add('on');lbLast=document.activeElement;$('#lbx').focus();lenis&&lenis.stop()};
+const openLb=el=>{const scope=el.closest('.wall,.fgrid,.cgrid,.wcols,.walls,.gal,.strip,.bench,.cats,.ag4')||document.body;lbSet=[...scope.querySelectorAll('[data-lb]')].filter(x=>!x.classList.contains('hide')).map(x=>x.dataset.lb);lbIx=Math.max(0,lbSet.indexOf(el.dataset.lb));showLb();lb.classList.add('on');lbLast=document.activeElement;$('#lbx').focus();lenis&&lenis.stop()};
 const closeLb=()=>{lb.classList.remove('on');if(lbLast)lbLast.focus();if(lenis&&!pw.classList.contains('on'))lenis.start()};
 document.addEventListener('click',e=>{const z=e.target.closest('[data-lb]');if(z){e.preventDefault();openLb(z)}});
 $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
@@ -728,7 +779,7 @@ function block(b){
  if(b.strip)h+=`<div class="strip">${b.strip.map(x=>`<figure><button type="button" ${lbattr(x[0],x[1],'')}>${im(x[0],x[1])}</button><figcaption>${esc(x[1])}</figcaption></figure>`).join('')}</div><span class="m dim">Scroll sideways · click to enlarge</span>`;
  if(b.vid)h+=`<video src="img/${b.vid[0]}" poster="img/${b.vid[1]}" muted loop playsinline autoplay controls preload="metadata" style="width:100%;display:block;background:#4A4B4E"></video>`;
  if(b.model)h+=`<div class="mvwrap"><model-viewer src="img/${b.model[0]}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" environment-image="neutral" interaction-prompt="none" touch-action="pan-y" alt="${esc(b.model[1])}"></model-viewer><span class="m">${esc(b.model[1])}</span></div>`;
- if(b.sites)h+=`<div class="live">${SITES.map(s=>`<div class="site"><div><span class="m dim">${esc(s[2])}</span><h4>${esc(s[0])}</h4><p>${esc(s[3])}</p><p class="m dim">Design + Webflow build · CMS · interactions · responsive</p><a class="btn" href="${s[1]}" target="_blank" rel="noopener">Visit site ↗</a></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="m">${esc(s[2])}</span></div><div class="vp">${s[1].includes('webflow.io')?`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="Visit ${esc(s[0])}"><img src="https://s.wordpress.com/mshots/v1/${encodeURIComponent(s[1])}?w=1440&h=900" alt="${esc(s[0])} homepage" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></a>`:`<span class="ph m">Loading live preview…</span><iframe data-src="${s[1]}" title="${esc(s[0])} live preview" loading="lazy" tabindex="-1"></iframe>`}</div></div></div>`).join('')}</div>`;
+ if(b.sites)h+=`<div class="live">${SITES.map(s=>`<div class="site"><div><span class="m dim">${esc(s[2])}</span><h4>${esc(s[0])}</h4><p>${esc(s[3])}</p><p class="m dim">Design + Webflow build · CMS · interactions · responsive</p><a class="btn" href="${s[1]}" target="_blank" rel="noopener">Visit site ↗</a></div><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="m">${esc(s[2])}</span></div><div class="vp">${s[1].includes('webflow.io')?`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="Visit ${esc(s[0])}"><span class="ph m">${esc(s[2])}</span><img data-shot="${s[1]}" alt="${esc(s[0])} homepage" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></a>`:`<span class="ph m">Loading live preview…</span><iframe data-src="${s[1]}" title="${esc(s[0])} live preview" loading="lazy" tabindex="-1"></iframe>`}</div></div></div>`).join('')}</div>`;
  if(b.go)h+=`<div><a class="btn" href="${b.go[0]}"${b.go[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(b.go[1])}</a></div>`;
  return h+`</div></div>`}
 function renderW(s){const w=W[s],i=ORDER.indexOf(s),nx=ORDER[(i+1)%ORDER.length];
@@ -740,6 +791,7 @@ function renderW(s){const w=W[s],i=ORDER.indexOf(s),nx=ORDER[(i+1)%ORDER.length]
  h+=`<div class="next"><span class="m dim">Next project</span><button type="button" data-goto="${nx}">${esc(W[nx].t)} →</button></div>`;
  pwb.innerHTML=h;$('#pwk').textContent=w.k;
  if(w.b.some(b=>b.model))loadMV();
+ watchShots(pwb);
  pwb.querySelectorAll('.site .frame').forEach(fr=>{const ifr=fr.querySelector('iframe'),vp=fr.querySelector('.vp');if(!ifr)return;const fit=()=>{const k=vp.clientWidth/1440;ifr.style.transform=`scale(${k})`;ifr.style.height=(vp.clientHeight/k)+'px'};fit();new ResizeObserver(fit).observe(vp);ifr.addEventListener('load',()=>{const p=fr.querySelector('.ph');if(p)p.remove()});setTimeout(()=>{ifr.src=ifr.dataset.src},250)});
  pws.scrollTop=0}
 function openW(s,push=true){if(!W[s])return;if(!pw.classList.contains('on')){pwLast=document.activeElement}cur=s;renderW(s);pw.classList.add('on');document.body.classList.add('lock');lenis&&lenis.stop();if(push&&location.hash!=='#/'+s)history.pushState(null,'','#/'+s);$('#pwx').focus();if(window.gsap&&!reduce)gsap.fromTo('#pws',{y:60,opacity:0},{y:0,opacity:1,duration:.6,ease:'expo.out'})}
@@ -775,53 +827,16 @@ document.addEventListener('pointerover',e=>{const t=e.target;const z=t.closest('
  if(d&&d.dataset.img){pimg.src=d.dataset.img;peek.classList.add('on')}else peek.classList.remove('on')});
 const tick=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;curEl.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(tick)};requestAnimationFrame(tick);
 
-/* ================= the shirt: a hanging tee in WebGL that answers the cursor ================= */
-const SW=[
- ['tee-crab.webp',[.894,.863,.796],'lz-pr-crab.jpg','The Lizzard Brand, Stay Salty',"Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator & Wacom.",.40],
- ['tee-moto.webp',[.945,.937,.914],'lz-pr-moto.jpg','Lizzard Motorcycles',"Men's T-shirt print design. Illustrator & Wacom.",.40],
- ['tee-brave.webp',[.115,.115,.11],'lz-pr-brave.jpg','Brave the Unknown','Chrome-style artwork, in line with the chrome typography trend of the time. Photoshop.',.38],
- ['tee-roller.webp',[.85,.86,.815],'lzy-pr-roller.jpg','Lilac-breasted Roller','Nature-centric print for Lizzy. Procreate & Illustrator.',.36]];
-const shirt=(()=>{const rack=$('#rack'),cv=$('#teec'),T=window.THREE;
- let gl=null;try{gl=T&&new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,premultipliedAlpha:false})}catch(e){gl=null}
- if(!gl){rack.classList.add('nogl');return{set:i=>{$('#teefb').src='img/'+SW[i][2]}}}
- gl.setPixelRatio(Math.min(devicePixelRatio,2));
- const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,10);cam.position.z=3;
- const L=new T.TextureLoader();const map=L.load('img/tee-map.png');map.anisotropy=4;
- const tex=SW.map(s=>{const t=L.load('img/'+s[0]);t.anisotropy=8;return t});
- const U={uMap:{value:map},uP:{value:tex[0]},uP2:{value:tex[0]},uMix:{value:0},uC:{value:new T.Vector3(...SW[0][1])},uC2:{value:new T.Vector3(...SW[0][1])},uW:{value:SW[0][5]},uW2:{value:SW[0][5]},uTime:{value:0},uMouse:{value:new T.Vector2(.5,.5)},uPow:{value:0}};
- const mat=new T.ShaderMaterial({uniforms:U,transparent:true,
-  vertexShader:`uniform float uTime;uniform vec2 uMouse;uniform float uPow;varying vec2 vUv;varying float vSh;
-  float h(vec2 uv){float a=smoothstep(.0,1.,(.9-uv.y)/.9);
-   float w=sin(uv.x*5.0+uTime*.8)*.035+sin(uv.y*7.0-uTime*.55+uv.x*2.0)*.03+sin((uv.x*1.3+uv.y)*13.0-uTime*1.2)*.008;
-   float d=distance(uv,uMouse);float r=exp(-d*d*28.0)*uPow*(.07*sin(d*28.0-uTime*5.0)+.05);
-   return (w+r)*a;}
-  void main(){vUv=uv;vec3 p=position;float z=h(uv);
-   float e=.004;float zx=h(uv+vec2(e,0.))-z;float zy=h(uv+vec2(0.,e))-z;
-   vec3 n=normalize(vec3(-zx/e*.9,-zy/e*.9,1.));vSh=dot(n,normalize(vec3(-.4,.6,.9)));
-   float sway=sin(uTime*.6)*.012*pow(1.0-uv.y,1.6);p.x+=sway;p.z+=z;
-   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-  fragmentShader:`uniform sampler2D uMap;uniform sampler2D uP;uniform sampler2D uP2;uniform float uMix;uniform vec3 uC;uniform vec3 uC2;uniform float uW;uniform float uW2;varying vec2 vUv;varying float vSh;
-  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  vec4 pr(sampler2D t,float w){vec2 q=(vUv-vec2(.5-w*.5,.60-w*.5))/w;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return vec4(0.);return texture2D(t,q);}
-  void main(){vec4 m=texture2D(uMap,vUv);if(m.r<.02)discard;
-   float det=m.g*255./235.;vec3 tc=mix(uC,uC2,uMix);
-   vec4 a=pr(uP,uW),b=pr(uP2,uW2);vec4 p=mix(a,b,uMix);
-   float n=hash(floor(vUv*700.));float weave=.975+.05*n;
-   vec3 ink=p.rgb*(.9+.1*n);vec3 col=mix(tc,ink,p.a*.97);
-   float light=.62+vSh*.46;
-   col=col*det*light*weave+vec3(.05)*(vSh-.6);
-   gl_FragColor=vec4(col,m.r);}`});
- const mesh=new T.Mesh(new T.PlaneGeometry(2,2,120,120),mat);scene.add(mesh);
- const size=()=>{const r=cv.getBoundingClientRect();gl.setSize(r.width,r.height,false)};size();new ResizeObserver(size).observe(rack);
- let tgt=new T.Vector2(.5,.5),pw=0,vis=false;const ray=new T.Raycaster(),nd=new T.Vector2();
- rack.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(nd,cam);const hit=ray.intersectObject(mesh)[0];if(hit&&hit.uv){tgt.copy(hit.uv);pw=1}});
- rack.addEventListener('pointerleave',()=>pw=0);
- new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(rack);
- const clock=new T.Clock();
- const loop=()=>{requestAnimationFrame(loop);if(!vis)return;U.uTime.value=reduce?0:clock.getElapsedTime();U.uMouse.value.lerp(tgt,.08);U.uPow.value+=(pw-U.uPow.value)*.05;pw*=.985;gl.render(scene,cam)};loop();
- return{set:i=>{U.uP2.value=tex[i];U.uC2.value.set(...SW[i][1]);U.uW2.value=SW[i][5];U.uMix.value=0;const t0=performance.now();const f=()=>{const k=Math.min(1,(performance.now()-t0)/650);U.uMix.value=k*k*(3.-2.*k);if(k<1)requestAnimationFrame(f);else{U.uP.value=tex[i];U.uC.value.set(...SW[i][1]);U.uW.value=SW[i][5];U.uMix.value=0}};f()}};
-})();
-$$('.swatches button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#swt').textContent=SW[i][3];$('#swd').textContent=SW[i][4];shirt.set(i)}));
+/* ================= the shirt: four cloth renders on one hook; it swings toward the cursor ================= */
+const SW=[['The Lizzard Brand, Stay Salty',"Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator & Wacom."],['Lizzard Motorcycles',"Men's T-shirt print design. Illustrator & Wacom."],['Brave the Unknown','Chrome-style artwork, in line with the chrome typography trend of the time. Photoshop.'],['Lilac-breasted Roller','Nature-centric print for Lizzy. Procreate & Illustrator.']];
+const swing=$('#swing'),rack=$('#rack'),tees=[...swing.querySelectorAll('img')];
+const shirt={set:i=>{tees.forEach((t,k)=>t.classList.toggle('on',k===i));kick(i%2?2.4:-2.4)}};
+let ang=0,vel=0,tgtA=0,seen=false;const kick=v=>{vel+=v*.06};
+rack.addEventListener('pointermove',e=>{const r=rack.getBoundingClientRect();tgtA=((e.clientX-r.left)/r.width-.5)*5});
+rack.addEventListener('pointerleave',()=>tgtA=0);
+new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(rack);
+const sw=t=>{requestAnimationFrame(sw);if(!seen||reduce)return;const idle=Math.sin(t/1400)*.7;vel+=((tgtA+idle)-ang)*.012;vel*=.94;ang+=vel;swing.style.transform=`rotate(${ang.toFixed(3)}deg)`};requestAnimationFrame(sw);
+$$('.swatches button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#swt').textContent=SW[i][0];$('#swd').textContent=SW[i][1];shirt.set(i)}));
 
 /* ================= construction lines: the name, and a faint nod on headings ================= */
 const NS='http://www.w3.org/2000/svg';
@@ -896,7 +911,6 @@ const setGap=()=>{const z=Z()*G.g;gsap.set('.iso .l1',{z:z*.5});gsap.set('.iso .
 const T=14;
 $('.iso .eb').style.cssText+=`left:0;bottom:0;width:100%;height:${T}px;transform-origin:50% 100%;transform:rotateX(90deg)`;
 $('.iso .er').style.cssText+=`right:0;top:0;width:${T}px;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg)`;
-$$('.iso .l2 .th').forEach((e,i)=>e.style.transform=`translateZ(${(i-2)*2.5}px)`);
 gsap.set(iso,{rotationX:ISO.rx,scale:1.04,y:'6%'});gsap.set(isoz,{rotationZ:ISO.rz});setGap();
 const flatW=()=>Math.min(1.5,(innerWidth-80)/wrap.offsetWidth);
 const op=gsap.timeline({scrollTrigger:{trigger:'#open',start:'top top',end:'+=340%',scrub:.8,pin:true,
@@ -931,12 +945,11 @@ gsap.from('.pr',{y:50,opacity:0,stagger:.035,duration:.9,ease:'expo.out',scrollT
 gsap.from('.fl',{y:60,opacity:0,stagger:.04,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#fgrid',start:'top 85%'}});
 $$('.wl').forEach(w=>gsap.from(w.children,{y:40,opacity:0,stagger:.1,duration:1,ease:'expo.out',scrollTrigger:{trigger:w,start:'top 80%'}}));
 gsap.from('.crumb',{y:60,opacity:0,stagger:.04,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#cgrid',start:'top 85%'}});
-gsap.from('#dl li',{yPercent:70,opacity:0,stagger:.06,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#dl',start:'top 82%'}});
 gsap.from('.tl li',{x:30,opacity:0,stagger:.07,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.tl',start:'top 82%'}});
 const fh=$('#fh');fh.innerHTML='';lp.forEach(p=>fh.appendChild(p.cloneNode()));const fps=$$('#fh path');fps.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
 gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},scrollTrigger:{trigger:'footer',start:'top 85%',end:'bottom bottom',scrub:true}});
 /* active nav */
-[['#work','work'],['#apparel','apparel'],['#tigers-milk','tigers-milk'],['#three-d','three-d'],['#about','about'],['#contact','contact']].forEach(([sel,id])=>ScrollTrigger.create({trigger:sel,start:'top 50%',end:'bottom 50%',onToggle:s=>$$(`header nav a[href="#${id}"]`).forEach(a=>a.classList.toggle('on',s.isActive))}));
+[['#work','work'],['#spatial','spatial'],['#graphic','graphic'],['#web','web'],['#three-d','three-d'],['#about','about'],['#contact','contact']].forEach(([sel,id])=>ScrollTrigger.create({trigger:sel,start:'top 50%',end:'bottom 50%',onToggle:s=>$$(`header nav a[href="#${id}"]`).forEach(a=>a.classList.toggle('on',s.isActive))}));
 /* keep measurements honest once images settle */
 addEventListener('load',()=>ScrollTrigger.refresh());
 let rf;new ResizeObserver(()=>{clearTimeout(rf);rf=setTimeout(()=>ScrollTrigger.refresh(),300)}).observe(document.querySelector('main'));
