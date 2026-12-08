@@ -398,6 +398,8 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  .lb{flex-direction:column;gap:18px}.lb img{max-width:90vw;max-height:62vh}
  .pw .sheet{top:0;width:100vw;border:0}.pw .bar{padding:12px 16px}.pw .body{padding:32px 16px 60px}.pw .sum,.pw .meta{grid-column:1/-1}.blk>.lab,.blk>.con{grid-column:1/-1}.blk ul.ls{grid-template-columns:1fr}.gal{--c:1!important}.site{grid-template-columns:1fr}.strip figure img{height:320px}
 }
+.spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
+.w{display:inline-block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -962,6 +964,54 @@ gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},sc
 /* active nav */
 [['#work','work'],['#spatial','spatial'],['#graphic','graphic'],['#web','web'],['#three-d','three-d'],['#about','about'],['#contact','contact']].forEach(([sel,id])=>ScrollTrigger.create({trigger:sel,start:'top 50%',end:'bottom 50%',onToggle:s=>$$(`header nav a[href="#${id}"]`).forEach(a=>a.classList.toggle('on',s.isActive))}));
 /* keep measurements honest once images settle */
+
+/* ================= motion upgrades, ported from React Bits ideas (reactbits.dev): click sparks, magnetic buttons,
+   tilt, velocity skew, blur-in text, count-up, softer project window and lightbox ================= */
+{
+ /* ClickSpark: a small burst of red strokes wherever you click; paper-coloured on dark panels */
+ const sc=document.createElement('canvas');sc.className='spark';sc.setAttribute('aria-hidden','true');document.body.appendChild(sc);
+ const sx=sc.getContext('2d');let sp=[],sdpr=1;
+ const ssize=()=>{sdpr=Math.min(2,devicePixelRatio||1);sc.width=innerWidth*sdpr;sc.height=innerHeight*sdpr};ssize();addEventListener('resize',ssize);
+ const sdraw=now=>{sx.setTransform(sdpr,0,0,sdpr,0,0);sx.clearRect(0,0,innerWidth,innerHeight);
+  sp=sp.filter(p=>{const k=(now-p.t)/440;if(k>=1)return false;const e=k*(2-k),d=e*24,l=11*(1-e);
+   sx.strokeStyle=p.c;sx.lineWidth=2;sx.lineCap='round';sx.beginPath();sx.moveTo(p.x+Math.cos(p.a)*d,p.y+Math.sin(p.a)*d);sx.lineTo(p.x+Math.cos(p.a)*(d+l),p.y+Math.sin(p.a)*(d+l));sx.stroke();return true});
+  if(sp.length)requestAnimationFrame(sdraw)};
+ addEventListener('pointerdown',e=>{if(e.button)return;const was=sp.length,t=performance.now(),c=e.target.closest('.tm,.td,footer,.card.dark,.lb,.mnav')?'#EBEAE1':'#CE3903';
+  for(let i=0;i<8;i++)sp.push({x:e.clientX,y:e.clientY,a:i/8*Math.PI*2+Math.random()*.2,t,c});if(!was)requestAnimationFrame(sdraw)},{passive:true});
+
+ if(fine){
+  /* Magnet: buttons and nav links lean toward the cursor and spring back */
+  $$('.btn,header nav a,.fun').forEach(el=>{const qx=gsap.quickTo(el,'x',{duration:.7,ease:'elastic.out(1,.45)'}),qy=gsap.quickTo(el,'y',{duration:.7,ease:'elastic.out(1,.45)'});
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.22);qy((e.clientY-r.top-r.height/2)*.32)});
+   el.addEventListener('pointerleave',()=>{qx(0);qy(0)})});
+  /* TiltedCard: project images and prints tip gently toward the cursor */
+  $$('.card .pic:not(.list),.pr').forEach(el=>{const amp=el.classList.contains('pr')?7:3.5;gsap.set(el,{transformPerspective:el.classList.contains('pr')?700:1400});
+   const rx=gsap.quickTo(el,'rotationX',{duration:.6,ease:'power3'}),ry=gsap.quickTo(el,'rotationY',{duration:.6,ease:'power3'});
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*amp);rx(-((e.clientY-r.top)/r.height-.5)*amp)});
+   el.addEventListener('pointerleave',()=>{rx(0);ry(0)})});
+ }
+
+ /* ScrollVelocity feel: the print wall, flash sheet and archive lean with the speed of the scroll */
+ if(lenis){const grids=$$('#wall,#fgrid,#cgrid').map(g=>gsap.quickTo(g,'skewY',{duration:.6,ease:'power3'}));
+  lenis.on('scroll',e=>{const v=gsap.utils.clamp(-2.2,2.2,(e.velocity||0)*.07);grids.forEach(q=>q(v))})}
+
+ /* BlurText: section introductions arrive word by word out of a soft blur */
+ const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('svg,img'))walk(c)});walk(el);return $$('.w',el)};
+ $$('.lede,.card .ds').forEach(el=>{const ws=words(el);gsap.from(ws,{opacity:0,y:10,filter:'blur(8px)',duration:1,ease:'power3.out',stagger:.016,clearProps:'filter',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+
+ /* CountUp: numbers in the fact rows count up the first time they're seen */
+ $$('.facts b').forEach(b=>{const m=b.textContent.match(/^(\d+(?:\.\d+)?)(\D*)$/);if(!m)return;const to=+m[1],dec=(m[1].split('.')[1]||'').length,suf=m[2],o={v:0};
+  b.textContent=(0).toFixed(dec)+suf;ScrollTrigger.create({trigger:b,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:1.6,ease:'power2.out',onUpdate:()=>{b.textContent=o.v.toFixed(dec)+suf}})})});
+
+ /* AnimatedContent: the project window rises in and its contents follow in sequence */
+ const _openW=openW;openW=function(s,push){const was=pw.classList.contains('on');_openW(s,push);if(!pw.classList.contains('on'))return;
+  const sh=$('.sheet',pw),bd=$('.bd',pw);
+  if(!was){gsap.fromTo(bd,{opacity:0},{opacity:1,duration:.45,ease:'power2.out',clearProps:'opacity'});gsap.fromTo(sh,{y:70,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',clearProps:'transform,opacity'})}
+  gsap.from($$('.hd>*,.hero',pwb),{y:26,opacity:0,filter:'blur(6px)',duration:.9,ease:'expo.out',stagger:.05,delay:was?0:.12,clearProps:'transform,opacity,filter'})};
+
+ /* FadeContent: lightbox images settle in instead of snapping */
+ lbi.addEventListener('load',()=>{if(lb.classList.contains('on'))gsap.fromTo(lbi,{opacity:0,scale:.97},{opacity:1,scale:1,duration:.55,ease:'expo.out',clearProps:'transform,opacity'})});
+}
 addEventListener('load',()=>ScrollTrigger.refresh());
 let rf;new ResizeObserver(()=>{clearTimeout(rf);rf=setTimeout(()=>ScrollTrigger.refresh(),300)}).observe(document.querySelector('main'));
 })();
