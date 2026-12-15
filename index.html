@@ -86,7 +86,7 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .legend b{font-weight:500;font-size:21px;letter-spacing:-.02em;line-height:1.1}
 .legend .m{color:var(--red)}.legend .m.dim{color:var(--grey)}
 .isonote{position:absolute;right:40px;bottom:40px;z-index:2;color:var(--grey)}
-.vidwrap{position:absolute;inset:0;z-index:4;clip-path:inset(50% 50% 50% 50%);background:var(--night)}
+.vidwrap{position:absolute;inset:0;z-index:4;background:var(--night);box-shadow:0 -40px 80px -30px rgba(11,11,10,.5)}
 .vidwrap video{width:100%;height:100%;object-fit:cover;display:block}
 .vidwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,10,.65),transparent 48%);pointer-events:none}
 .vidwrap .cap{position:absolute;left:40px;right:40px;bottom:40px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -166,11 +166,15 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .swatches button .m{color:var(--grey)}
 .swatches button[aria-pressed=true]{color:var(--red);padding-left:10px}
 .swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(11,11,10,.25)}
-.rack{position:relative;width:min(100%,80vh);aspect-ratio:1;margin:0 auto}
-.swing{position:absolute;inset:0;transform-origin:50% 7%;filter:drop-shadow(0 30px 28px rgba(11,11,10,.18));will-change:transform}
-.swing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s var(--ez)}
-.swing img.on{opacity:1}
-.rack .hint{position:absolute;right:0;bottom:-8px;color:var(--grey)}
+.plate{width:min(100%,72vh);margin:0 auto}
+.plate{margin:0;display:flex;flex-direction:column;gap:12px}
+.pl-im{position:relative;aspect-ratio:1;background:var(--deep);border:1px solid var(--ink)}
+.pl-im button{all:unset;cursor:zoom-in;position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ez),visibility 0s .6s}
+.pl-im button.on{opacity:1;visibility:visible;transition:opacity .6s var(--ez)}
+.pl-im button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.pl-im img{width:100%;height:100%;object-fit:contain;display:block}
+.plate figcaption{display:flex;justify-content:space-between;gap:16px;color:var(--grey)}
+.plate figcaption span:first-child{color:var(--red)}
 .worn{padding:10vh 40px 12vh}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px;border-bottom:1px solid currentColor;padding-bottom:18px}
 .sh h3{margin:0;font-size:clamp(40px,5vw,84px);line-height:.9;letter-spacing:-.045em;font-weight:500}
@@ -399,7 +403,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  .pw .sheet{top:0;width:100vw;border:0}.pw .bar{padding:12px 16px}.pw .body{padding:32px 16px 60px}.pw .sum,.pw .meta{grid-column:1/-1}.blk>.lab,.blk>.con{grid-column:1/-1}.blk ul.ls{grid-template-columns:1fr}.gal{--c:1!important}.site{grid-template-columns:1fr}.strip figure img{height:320px}
 }
 .spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
-.w{display:inline-block}
+.zw{display:inline-block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -500,7 +504,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <div class="subhd"><p class="kick m">Lizzard &amp; Lizzy Adventure Apparel · Graphic artist · 2016–2024</p><p class="dim">T-shirt prints, swimwear and boardshort repeats, badges, tech packs, packaging, catalogues and newsletters, working with production teams and offshore suppliers.</p></div>
  <div class="tee">
   <div class="info">
-   <p class="kick m">On the shirt</p>
+   <p class="kick m">The artwork</p>
    <h3 id="swt">The Lizzard Brand, Stay Salty</h3>
    <p id="swd">Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator &amp; Wacom.</p>
    <div class="swatches" role="group" aria-label="Choose a print">
@@ -510,15 +514,15 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
     <button type="button" aria-pressed="false" data-i="3"><i style="background:#A9B19E"></i><span>Lilac-breasted Roller</span><span class="m">Lizzy</span></button>
    </div>
   </div>
-  <div class="rack" id="rack">
-   <div class="swing" id="swing">
-    <img class="on" src="img/tee3d-crab.webp" alt="Stay Salty print on a natural T-shirt on a hanger" width="1200" height="1200">
-    <img src="img/tee3d-moto.webp" alt="Lizzard Motorcycles print on a white T-shirt on a hanger" loading="lazy" width="1200" height="1200">
-    <img src="img/tee3d-brave.webp" alt="Brave the Unknown print on a black T-shirt on a hanger" loading="lazy" width="1200" height="1200">
-    <img src="img/tee3d-roller.webp" alt="Lilac-breasted Roller print on a sage T-shirt on a hanger" loading="lazy" width="1200" height="1200">
+  <figure class="plate" id="plate">
+   <div class="pl-im">
+    <button type="button" class="on" data-lb="lz-pr-crab.jpg|The Lizzard Brand, Stay Salty|Lizzard · Men's T-shirt print and badge artwork"><img src="img/lz-pr-crab.jpg" alt="Stay Salty print artwork" width="1000" height="1000"></button>
+    <button type="button" data-lb="lz-pr-moto.jpg|Lizzard Motorcycles|Lizzard · Men's T-shirt print"><img src="img/lz-pr-moto.jpg" alt="Lizzard Motorcycles print artwork" loading="lazy" width="1000" height="1000"></button>
+    <button type="button" data-lb="lz-pr-brave.jpg|Brave the Unknown|Lizzard · Chrome-style T-shirt artwork"><img src="img/lz-pr-brave.jpg" alt="Brave the Unknown print artwork" loading="lazy" width="1000" height="1000"></button>
+    <button type="button" data-lb="lzy-pr-roller.jpg|Lilac-breasted Roller|Lizzy · Nature-centric print"><img src="img/lzy-pr-roller.jpg" alt="Lilac-breasted Roller print artwork" loading="lazy" width="1000" height="1000"></button>
    </div>
-   <span class="hint m">Original artwork · 3D cloth mock-up</span>
-  </div>
+   <figcaption class="m"><span id="pln">Print 01 / 04</span><span id="plb">Lizzard · original artwork</span></figcaption>
+  </figure>
  </div>
  <div class="worn">
   <div class="sh"><h3 class="hx">Worn</h3><span class="m dim">Product photography · my prints and patterns in the wild</span></div>
@@ -667,7 +671,7 @@ apparel:{k:'Lizzard & Lizzy · 2016–2024',t:'Lizzard & Lizzy',tri:['lz-ph-back
  b:[
  {l:['01','Process'],steps:[['Flash sheet','Sixteen drawings in two batches: skulls, tigers, guitars, the Kloof Street key tag, a cassette logotype'],['Surface layouts','Every wall measured, every piece placed at scale, with paint colours and surface texture specified'],['Approval','A sign-off sheet per wall so the client could approve, or ask for changes, before paint'],['Painted on site','Hand-painted in two colours on the textured black walls: 18.4 m² across three walls'],['Ring bench','Designed and hand-painted in the courtyard']]},
  {l:['02','The artwork'],g:{c:3,i:[['tm-b1-03.jpg','Tiger & skull'],['tm-b1-02.jpg','Corona bottle'],['tm-b1-09.jpg','Kloof Street 55'],['tm-b1-04.jpg','Drum kit'],['tm-b1-07.jpg','Guitar & pick'],['tm-b2-6.jpg','Cassette logotype']]}},
- {l:['03','Surface layouts'],g:{c:1,i:[['tm-lay-main_entrance.jpg','Entrance arch · 5212 × 2750 mm front, 1386 mm side'],['tm-lay-djbooth.jpg','DJ booth wall · 10 200 × 2560 mm'],['tm-lay-courtyard.jpg','Courtyard wall · 5200 × 2560 mm']]}},
+ {l:['03','Surface layouts'],g:{c:1,i:[['tm-lay-main_entrance.jpg','Entrance arch · 5212 × 2750 mm front, 1386 mm side'],['tm-lay-courtyard.jpg','Courtyard wall · 5200 × 2560 mm']]}},
  {l:['04','On site'],g:{c:3,i:[['tm-ph-0994.jpg','Entrance arch'],['tm-ph-0874.jpg','Entrance arch, detail'],['tm-ph-0864.jpg','DJ booth, tiger'],['tm-ph-0908.jpg','DJ booth, Live Love Local'],['tm-ph-0987.jpg','Courtyard wall'],['tm-ph-0988.jpg','Ring bench']]}},
  {l:['05','Also for Life & Brand'],g:{c:2,i:[['bc-camps.jpg',"Entrance mural proposal, Tiger's Milk Camps Bay"],['bc-harbour.jpg','Wave wall entrance, Harbour House']]}}
  ]},
@@ -753,11 +757,11 @@ const FL=['b1-03','b1-02','b1-09','b1-04','b1-07','b1-05','b1-06','b1-01','b1-08
 const FLN={'b1-01':'Corona crest','b1-02':'Skeleton hand & bottle','b1-03':'Tiger & skull','b1-04':'Drum kit','b1-05':'Horns & snake','b1-06':'Eye & serpent','b1-07':'Guitar & pick','b1-08':'Eight ball & friends','b1-09':'Kloof Street 55','b1-10':'Palm frond','b2-1':'Line mural study','b2-2':'Rock on','b2-3':'Flash sheet, line','b2-4':'Matches, bottle & amp','b2-5':'Skulls & guitar','b2-6':'Cassette logotype'};
 $('#fgrid').innerHTML=FL.map((f,i)=>`<button class="fl" type="button" style="--t:${i%2?.6:-.6}deg" ${lbattr('tm-'+f+'.jpg',FLN[f],"Tiger's Milk flash sheet")}>${im('tm-'+f+'.jpg',FLN[f])}</button>`).join('');
 const WL=[
- ['Entrance arch','Wall 01','The welcome: skull, guitar and drum kit around the arch, with the neon sign above.','tm-lay-main_entrance.jpg',[['Surface','5212 × 2750 mm front · 1386 mm side'],['Area','3.98 m²'],['Finish','Painted mural, two colours']],[['tm-ph-0994.jpg','Entrance arch at night',1],['tm-ph-0874.jpg','Skull and guitar'],['tm-ph-0979.jpg','Arch, day']]],
- ['DJ booth','Wall 02','Ten metres of wall broken into three panels around the TV: Live Love Local, the microphone, and the tiger.','tm-lay-djbooth.jpg',[['Surface','10 200 × 2560 mm'],['Area','9.81 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0864.jpg','The tiger: Great meals, cold beers'],['tm-ph-0908.jpg','Live Love Local'],['tm-ph-0981.jpg','The gate']]],
+ ['Entrance arch','Wall 01','The welcome: skull, guitar and drum kit around the arch, with the neon sign above.','tm-lay-main_entrance.jpg',[['Surface','5212 × 2750 mm front · 1386 mm side'],['Area','3.98 m²'],['Finish','Painted mural, two colours']],[['tm-ph-0994.jpg','Entrance arch at night',1],['tm-ph-0979.jpg','Arch, day'],['tm-ph-0981.jpg','The gate and drum kit']]],
+ ['DJ booth','Wall 02','Ten metres of wall broken into three panels around the TV: Live Love Local, the microphone, and the tiger.','',[['Surface','10 200 × 2560 mm'],['Area','9.81 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0864.jpg','The tiger: Great meals, cold beers'],['tm-ph-0908.jpg','Live Love Local']]],
  ['Courtyard','Wall 03','Line work and the Corona crest across the slatted courtyard wall, behind the ring bench.','tm-lay-courtyard.jpg',[['Surface','5200 × 2560 mm'],['Area','4.64 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0985.jpg','Courtyard wall',1],['tm-ph-0987.jpg','Corona crest',1]]]
 ];
-$('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div><button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button><div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
+$('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div>${w[3]?`<button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button>`:''}<div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
 
 /* ================= spatial: Agoda highlights; graphic: publications; web: site rows ================= */
 $('#ag4').innerHTML=[['elev-anchor-l27.jpg','"See the world for less" anchor wall · elevation, level 27','el'],['agoda-0094.jpg','See the world for less, as built',''],['agoda-0061.jpg','Bridging the world through travel',''],['agoda-0066.jpg','Creating connections through travel','']].map(x=>`<figure class="${x[2]?'wide':''}" style="${x[2]?'grid-column:1/-1':''}"><button type="button" class="${x[2]}" ${lbattr(x[0],x[1],'Agoda One Bangkok · Inhouse Design Studio')}>${im(x[0],x[1])}</button><figcaption>${esc(x[1])}</figcaption></figure>`).join('');
@@ -773,7 +777,7 @@ watchShots(document);
 /* ================= lightbox (every zoomable image) ================= */
 const lb=$('#lb'),lbi=$('#lbi');let lbLast=null,lbSet=[],lbIx=0;
 const showLb=()=>{const [f,t,d]=lbSet[lbIx].split('|');lbi.src='img/'+f;lbi.alt=t;$('#lbt').textContent=t;$('#lbb').textContent='';$('#lbd').textContent=d||'';const many=lbSet.length>1;$('#lbp').style.display=$('#lbn').style.display=many?'':'none'};
-const openLb=el=>{const scope=el.closest('.wall,.fgrid,.cgrid,.wcols,.walls,.gal,.strip,.bench,.cats,.ag4')||document.body;lbSet=[...scope.querySelectorAll('[data-lb]')].filter(x=>!x.classList.contains('hide')).map(x=>x.dataset.lb);lbIx=Math.max(0,lbSet.indexOf(el.dataset.lb));showLb();lb.classList.add('on');lbLast=document.activeElement;$('#lbx').focus();lenis&&lenis.stop()};
+const openLb=el=>{const scope=el.closest('.pl-im,.wall,.fgrid,.cgrid,.wcols,.walls,.gal,.strip,.bench,.cats,.ag4')||document.body;lbSet=[...scope.querySelectorAll('[data-lb]')].filter(x=>!x.classList.contains('hide')).map(x=>x.dataset.lb);lbIx=Math.max(0,lbSet.indexOf(el.dataset.lb));showLb();lb.classList.add('on');lbLast=document.activeElement;$('#lbx').focus();lenis&&lenis.stop()};
 const closeLb=()=>{lb.classList.remove('on');if(lbLast)lbLast.focus();if(lenis&&!pw.classList.contains('on'))lenis.start()};
 document.addEventListener('click',e=>{const z=e.target.closest('[data-lb]');if(z){e.preventDefault();openLb(z)}});
 $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
@@ -840,16 +844,12 @@ document.addEventListener('pointerover',e=>{const t=e.target;const z=t.closest('
  if(d&&d.dataset.img){pimg.src=d.dataset.img;peek.classList.add('on')}else peek.classList.remove('on')});
 const tick=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;curEl.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(tick)};requestAnimationFrame(tick);
 
-/* ================= the shirt: four cloth renders on one hook; it swings toward the cursor ================= */
-const SW=[['The Lizzard Brand, Stay Salty',"Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator & Wacom."],['Lizzard Motorcycles',"Men's T-shirt print design. Illustrator & Wacom."],['Brave the Unknown','Chrome-style artwork, in line with the chrome typography trend of the time. Photoshop.'],['Lilac-breasted Roller','Nature-centric print for Lizzy. Procreate & Illustrator.']];
-const swing=$('#swing'),rack=$('#rack'),tees=[...swing.querySelectorAll('img')];
-const shirt={set:i=>{tees.forEach((t,k)=>t.classList.toggle('on',k===i));kick(i%2?2.4:-2.4)}};
-let ang=0,vel=0,tgtA=0,seen=false;const kick=v=>{vel+=v*.06};
-rack.addEventListener('pointermove',e=>{const r=rack.getBoundingClientRect();tgtA=((e.clientX-r.left)/r.width-.5)*5});
-rack.addEventListener('pointerleave',()=>tgtA=0);
-new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(rack);
-const sw=t=>{requestAnimationFrame(sw);if(!seen||reduce)return;const idle=Math.sin(t/1400)*.7;vel+=((tgtA+idle)-ang)*.012;vel*=.94;ang+=vel;swing.style.transform=`rotate(${ang.toFixed(3)}deg)`};requestAnimationFrame(sw);
-$$('.swatches button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#swt').textContent=SW[i][0];$('#swd').textContent=SW[i][1];shirt.set(i)}));
+/* ================= the artwork: four prints, shown as drawn ================= */
+const SW=[['The Lizzard Brand, Stay Salty',"Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator & Wacom.",'Lizzard'],['Lizzard Motorcycles',"Men's T-shirt print design. Illustrator & Wacom.",'Lizzard'],['Brave the Unknown','Chrome-style artwork, in line with the chrome typography trend of the time. Photoshop.','Lizzard'],['Lilac-breasted Roller','Nature-centric print for Lizzy. Procreate & Illustrator.','Lizzy']];
+const plates=$$('#plate .pl-im button');
+$$('.swatches button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#swt').textContent=SW[i][0];$('#swd').textContent=SW[i][1];
+ plates.forEach((t,k)=>{t.classList.toggle('on',k===i);t.tabIndex=k===i?0:-1});$('#pln').textContent=`Print 0${i+1} / 04`;$('#plb').textContent=SW[i][2]+' · original artwork'}));
+plates.forEach((t,k)=>t.tabIndex=k?-1:0);
 
 /* ================= construction lines: the name, and a faint nod on headings ================= */
 const NS='http://www.w3.org/2000/svg';
@@ -891,7 +891,7 @@ const heads=$$('.hx');
 const still=()=>{intro.classList.add('intro-inked');ips.forEach(p=>{p.style.strokeDashoffset=0;p.style.fill='#0B0B0A';p.style.stroke='#0B0B0A'});heads.forEach(h=>hxLines(h).forEach(e=>{e.style.strokeDashoffset=0;e.style.opacity=.3}))};
 const fontsReady=document.fonts?document.fonts.ready:Promise.resolve();
 const openHash=()=>{const m=location.hash.match(/^#\/(.+)$/);if(m&&W[m[1]])openW(m[1],false)};
-if(!window.gsap||reduce){fontsReady.then(()=>{construct().forEach(e=>e.style.strokeDashoffset=0);still();openHash()});$$('.vidwrap').forEach(v=>v.style.clipPath='none');return}
+if(!window.gsap||reduce){fontsReady.then(()=>{construct().forEach(e=>e.style.strokeDashoffset=0);still();openHash()});return}
 gsap.registerPlugin(ScrollTrigger);
 if(window.Lenis){lenis=new Lenis({lerp:.085});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 
@@ -924,7 +924,7 @@ const setGap=()=>{const z=Z()*G.g;gsap.set('.iso .l1',{z:z*.5});gsap.set('.iso .
 const T=14;
 $('.iso .eb').style.cssText+=`left:0;bottom:0;width:100%;height:${T}px;transform-origin:50% 100%;transform:rotateX(90deg)`;
 $('.iso .er').style.cssText+=`right:0;top:0;width:${T}px;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg)`;
-gsap.set(iso,{rotationX:ISO.rx,scale:1.04,y:'6%'});gsap.set(isoz,{rotationZ:ISO.rz});setGap();
+gsap.set('#vidwrap',{yPercent:101});gsap.set(iso,{rotationX:ISO.rx,scale:1.04,y:'6%'});gsap.set(isoz,{rotationZ:ISO.rz});setGap();
 const flatW=()=>Math.min(1.5,(innerWidth-80)/wrap.offsetWidth);
 const op=gsap.timeline({scrollTrigger:{trigger:'#open',start:'top top',end:'+=340%',scrub:.8,pin:true,
  onUpdate:s=>{const p=s.progress;$('#istate').textContent=p<.42?'Exploded view':p<.66?'Assembling':p<.76?'Drawn':'Built';
@@ -941,7 +941,7 @@ op.to('#intro',{yPercent:-104,rotation:-2.2,ease:'power2.in',duration:.16},0)
  .to(wrap,{left:'50%',ease:'power2.inOut',duration:.26},.5)
  .to('.legend,.isonote',{opacity:0,x:-20,duration:.1},.46)
  .to('.iso .lc',{opacity:1,duration:.06},.7)
- .to('#vidwrap',{clipPath:'inset(0% 0% 0% 0%)',ease:'power2.inOut',duration:.18},.77)
+ .fromTo('#vidwrap',{yPercent:101},{yPercent:0,ease:'power3.out',duration:.2},.75)
  .from('#vidwrap .cap',{opacity:0,y:20,duration:.06},.9);
 addEventListener('resize',()=>setGap());
 
@@ -996,8 +996,8 @@ gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},sc
   lenis.on('scroll',e=>{const v=gsap.utils.clamp(-2.2,2.2,(e.velocity||0)*.07);grids.forEach(q=>q(v))})}
 
  /* BlurText: section introductions arrive word by word out of a soft blur */
- const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('svg,img'))walk(c)});walk(el);return $$('.w',el)};
- $$('.lede,.card .ds').forEach(el=>{const ws=words(el);gsap.from(ws,{opacity:0,y:10,filter:'blur(8px)',duration:1,ease:'power3.out',stagger:.016,clearProps:'filter',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+ const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='zw';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('svg,img'))walk(c)});walk(el);return [...el.querySelectorAll('.zw')]};
+ $$('.lede,.card .ds').forEach(el=>{const ws=words(el);gsap.set(ws,{opacity:0,y:10,filter:'blur(8px)'});let done=false;const go=()=>{if(done)return;done=true;gsap.to(ws,{opacity:1,y:0,filter:'blur(0px)',duration:1,ease:'power3.out',stagger:.016,clearProps:'opacity,transform,filter'})};ScrollTrigger.create({trigger:el,start:'top 88%',onEnter:go,onEnterBack:go,onLeave:go,onRefresh:t=>{if(t.progress>0)go()}})});
 
  /* CountUp: numbers in the fact rows count up the first time they're seen */
  $$('.facts b').forEach(b=>{const m=b.textContent.match(/^(\d+(?:\.\d+)?)(\D*)$/);if(!m)return;const to=+m[1],dec=(m[1].split('.')[1]||'').length,suf=m[2],o={v:0};
@@ -1005,9 +1005,9 @@ gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},sc
 
  /* AnimatedContent: the project window rises in and its contents follow in sequence */
  const _openW=openW;openW=function(s,push){const was=pw.classList.contains('on');_openW(s,push);if(!pw.classList.contains('on'))return;
-  const sh=$('.sheet',pw),bd=$('.bd',pw);
+  const sh=pw.querySelector('.sheet'),bd=pw.querySelector('.bd');
   if(!was){gsap.fromTo(bd,{opacity:0},{opacity:1,duration:.45,ease:'power2.out',clearProps:'opacity'});gsap.fromTo(sh,{y:70,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',clearProps:'transform,opacity'})}
-  gsap.from($$('.hd>*,.hero',pwb),{y:26,opacity:0,filter:'blur(6px)',duration:.9,ease:'expo.out',stagger:.05,delay:was?0:.12,clearProps:'transform,opacity,filter'})};
+  gsap.from(pwb.querySelectorAll('.hd>*,.hero'),{y:26,opacity:0,filter:'blur(6px)',duration:.9,ease:'expo.out',stagger:.05,delay:was?0:.12,clearProps:'transform,opacity,filter'})};
 
  /* FadeContent: lightbox images settle in instead of snapping */
  lbi.addEventListener('load',()=>{if(lb.classList.contains('on'))gsap.fromTo(lbi,{opacity:0,scale:.97},{opacity:1,scale:1,duration:.55,ease:'expo.out',clearProps:'transform,opacity'})});
