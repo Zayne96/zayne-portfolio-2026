@@ -167,11 +167,15 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .swatches button .m{color:var(--grey)}
 .swatches button[aria-pressed=true]{color:var(--red);padding-left:10px}
 .swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(11,11,10,.25)}
-.rack{position:relative;width:min(100%,80vh);aspect-ratio:1;margin:0 auto}
-.swing{position:absolute;inset:0;transform-origin:50% 7%;filter:drop-shadow(0 30px 28px rgba(11,11,10,.18));will-change:transform}
-.swing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s var(--ez)}
-.swing img.on{opacity:1}
-.rack .hint{position:absolute;right:0;bottom:-8px;color:var(--grey)}
+.plate{width:min(100%,72vh);margin:0 auto}
+.plate{margin:0;display:flex;flex-direction:column;gap:12px}
+.pl-im{position:relative;aspect-ratio:1;background:var(--deep);border:1px solid var(--ink)}
+.pl-im button{all:unset;cursor:zoom-in;position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ez),visibility 0s .6s}
+.pl-im button.on{opacity:1;visibility:visible;transition:opacity .6s var(--ez)}
+.pl-im button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.pl-im img{width:100%;height:100%;object-fit:contain;display:block}
+.plate figcaption{display:flex;justify-content:space-between;gap:16px;color:var(--grey)}
+.plate figcaption span:first-child{color:var(--red)}
 .worn{padding:10vh 40px 12vh}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px;border-bottom:1px solid currentColor;padding-bottom:18px}
 .sh h3{margin:0;font-size:clamp(40px,5vw,84px);line-height:.9;letter-spacing:-.045em;font-weight:500}
@@ -564,7 +568,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <div class="subhd"><p class="kick m">Lizzard &amp; Lizzy Adventure Apparel · Graphic artist · 2016–2024</p><p class="dim">T-shirt prints, swimwear and boardshort repeats, badges, tech packs, packaging, catalogues and newsletters, working with production teams and offshore suppliers.</p></div>
  <div class="tee">
   <div class="info">
-   <p class="kick m">On the shirt</p>
+   <p class="kick m">The artwork</p>
    <h3 id="swt">The Lizzard Brand, Stay Salty</h3>
    <p id="swd">Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator &amp; Wacom.</p>
    <div class="swatches" role="group" aria-label="Choose a print">
@@ -574,15 +578,15 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
     <button type="button" aria-pressed="false" data-i="3"><i style="background:#A9B19E"></i><span>Lilac-breasted Roller</span><span class="m">Lizzy</span></button>
    </div>
   </div>
-  <div class="rack" id="rack">
-   <div class="swing" id="swing">
-    <img class="on" src="img/tee3d-crab.webp" alt="Stay Salty print on a natural T-shirt on a hanger" width="1200" height="1200">
-    <img src="img/tee3d-moto.webp" alt="Lizzard Motorcycles print on a white T-shirt on a hanger" loading="lazy" width="1200" height="1200">
-    <img src="img/tee3d-brave.webp" alt="Brave the Unknown print on a black T-shirt on a hanger" loading="lazy" width="1200" height="1200">
-    <img src="img/tee3d-roller.webp" alt="Lilac-breasted Roller print on a sage T-shirt on a hanger" loading="lazy" width="1200" height="1200">
+  <figure class="plate" id="plate">
+   <div class="pl-im">
+    <button type="button" class="on" data-lb="lz-pr-crab.jpg|The Lizzard Brand, Stay Salty|Lizzard · Men's T-shirt print and badge artwork"><img src="img/lz-pr-crab.jpg" alt="Stay Salty print artwork" width="1000" height="1000"></button>
+    <button type="button" data-lb="lz-pr-moto.jpg|Lizzard Motorcycles|Lizzard · Men's T-shirt print"><img src="img/lz-pr-moto.jpg" alt="Lizzard Motorcycles print artwork" loading="lazy" width="1000" height="1000"></button>
+    <button type="button" data-lb="lz-pr-brave.jpg|Brave the Unknown|Lizzard · Chrome-style T-shirt artwork"><img src="img/lz-pr-brave.jpg" alt="Brave the Unknown print artwork" loading="lazy" width="1000" height="1000"></button>
+    <button type="button" data-lb="lzy-pr-roller.jpg|Lilac-breasted Roller|Lizzy · Nature-centric print"><img src="img/lzy-pr-roller.jpg" alt="Lilac-breasted Roller print artwork" loading="lazy" width="1000" height="1000"></button>
    </div>
-   <span class="hint m">Original artwork · 3D cloth mock-up</span>
-  </div>
+   <figcaption class="m"><span id="pln">Print 01 / 04</span><span id="plb">Lizzard · original artwork</span></figcaption>
+  </figure>
  </div>
  <div class="worn">
   <div class="sh"><h3 class="hx">Worn</h3><span class="m dim">Product photography · my prints and patterns in the wild</span></div>
@@ -838,7 +842,7 @@ watchShots(document);
 /* ================= lightbox (every zoomable image) ================= */
 const lb=$('#lb'),lbi=$('#lbi');let lbLast=null,lbSet=[],lbIx=0;
 const showLb=()=>{const [f,t,d]=lbSet[lbIx].split('|');lbi.src='img/'+f;lbi.alt=t;$('#lbt').textContent=t;$('#lbb').textContent='';$('#lbd').textContent=d||'';const many=lbSet.length>1;$('#lbp').style.display=$('#lbn').style.display=many?'':'none'};
-const openLb=el=>{const scope=el.closest('.wall,.fgrid,.cgrid,.wcols,.walls,.gal,.strip,.bench,.cats,.ag4')||document.body;lbSet=[...scope.querySelectorAll('[data-lb]')].filter(x=>!x.classList.contains('hide')).map(x=>x.dataset.lb);lbIx=Math.max(0,lbSet.indexOf(el.dataset.lb));showLb();lb.classList.add('on');lbLast=document.activeElement;$('#lbx').focus();lenis&&lenis.stop()};
+const openLb=el=>{const scope=el.closest('.pl-im,.wall,.fgrid,.cgrid,.wcols,.walls,.gal,.strip,.bench,.cats,.ag4')||document.body;lbSet=[...scope.querySelectorAll('[data-lb]')].filter(x=>!x.classList.contains('hide')).map(x=>x.dataset.lb);lbIx=Math.max(0,lbSet.indexOf(el.dataset.lb));showLb();lb.classList.add('on');lbLast=document.activeElement;$('#lbx').focus();lenis&&lenis.stop()};
 const closeLb=()=>{lb.classList.remove('on');if(lbLast)lbLast.focus();if(lenis&&!pw.classList.contains('on'))lenis.start()};
 document.addEventListener('click',e=>{const z=e.target.closest('[data-lb]');if(z){e.preventDefault();openLb(z)}});
 $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
@@ -936,16 +940,12 @@ document.addEventListener('pointerover',e=>{const t=e.target;const z=t.closest('
 if(fine)document.documentElement.classList.add('cur-on');
 const tick=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;curEl.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(tick)};requestAnimationFrame(tick);
 
-/* ================= the shirt: four cloth renders on one hook; it swings toward the cursor ================= */
-const SW=[['The Lizzard Brand, Stay Salty',"Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator & Wacom."],['Lizzard Motorcycles',"Men's T-shirt print design. Illustrator & Wacom."],['Brave the Unknown','Chrome-style artwork, in line with the chrome typography trend of the time. Photoshop.'],['Lilac-breasted Roller','Nature-centric print for Lizzy. Procreate & Illustrator.']];
-const swing=$('#swing'),rack=$('#rack'),tees=[...swing.querySelectorAll('img')];
-const shirt={set:i=>{tees.forEach((t,k)=>t.classList.toggle('on',k===i));kick(i%2?2.4:-2.4)}};
-let ang=0,vel=0,tgtA=0,seen=false;const kick=v=>{vel+=v*.06};
-rack.addEventListener('pointermove',e=>{const r=rack.getBoundingClientRect();tgtA=((e.clientX-r.left)/r.width-.5)*5});
-rack.addEventListener('pointerleave',()=>tgtA=0);
-new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(rack);
-const sw=t=>{requestAnimationFrame(sw);if(!seen||reduce)return;const idle=Math.sin(t/1400)*.7;vel+=((tgtA+idle)-ang)*.012;vel*=.94;ang+=vel;swing.style.transform=`rotate(${ang.toFixed(3)}deg)`};requestAnimationFrame(sw);
-$$('.swatches button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#swt').textContent=SW[i][0];$('#swd').textContent=SW[i][1];shirt.set(i)}));
+/* ================= the artwork: four prints, shown as drawn ================= */
+const SW=[['The Lizzard Brand, Stay Salty',"Men's T-shirt print and badge artwork for headwear. Photoshop, Illustrator & Wacom.",'Lizzard'],['Lizzard Motorcycles',"Men's T-shirt print design. Illustrator & Wacom.",'Lizzard'],['Brave the Unknown','Chrome-style artwork, in line with the chrome typography trend of the time. Photoshop.','Lizzard'],['Lilac-breasted Roller','Nature-centric print for Lizzy. Procreate & Illustrator.','Lizzy']];
+const plates=$$('#plate .pl-im button');
+$$('.swatches button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#swt').textContent=SW[i][0];$('#swd').textContent=SW[i][1];
+ plates.forEach((t,k)=>{t.classList.toggle('on',k===i);t.tabIndex=k===i?0:-1});$('#pln').textContent=`Print 0${i+1} / 04`;$('#plb').textContent=SW[i][2]+' · original artwork'}));
+plates.forEach((t,k)=>t.tabIndex=k?-1:0);
 
 /* ================= construction lines: the name, and a faint nod on headings ================= */
 const NS='http://www.w3.org/2000/svg';
