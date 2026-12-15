@@ -454,7 +454,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  header .ixo,header .hcv{display:none}
 }
 .spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
-.w{display:inline-block}
+.zw{display:inline-block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -731,7 +731,7 @@ apparel:{k:'Lizzard & Lizzy · 2016–2024',t:'Lizzard & Lizzy',tri:['lz-ph-back
  b:[
  {l:['01','Process'],steps:[['Flash sheet','Sixteen drawings in two batches: skulls, tigers, guitars, the Kloof Street key tag, a cassette logotype'],['Surface layouts','Every wall measured, every piece placed at scale, with paint colours and surface texture specified'],['Approval','A sign-off sheet per wall so the client could approve, or ask for changes, before paint'],['Painted on site','Hand-painted in two colours on the textured black walls: 18.4 m² across three walls'],['Ring bench','Designed and hand-painted in the courtyard']]},
  {l:['02','The artwork'],g:{c:3,i:[['tm-b1-03.jpg','Tiger & skull'],['tm-b1-02.jpg','Corona bottle'],['tm-b1-09.jpg','Kloof Street 55'],['tm-b1-04.jpg','Drum kit'],['tm-b1-07.jpg','Guitar & pick'],['tm-b2-6.jpg','Cassette logotype']]}},
- {l:['03','Surface layouts'],g:{c:1,i:[['tm-lay-main_entrance.jpg','Entrance arch · 5212 × 2750 mm front, 1386 mm side'],['tm-lay-djbooth.jpg','DJ booth wall · 10 200 × 2560 mm'],['tm-lay-courtyard.jpg','Courtyard wall · 5200 × 2560 mm']]}},
+ {l:['03','Surface layouts'],g:{c:1,i:[['tm-lay-main_entrance.jpg','Entrance arch · 5212 × 2750 mm front, 1386 mm side'],['tm-lay-courtyard.jpg','Courtyard wall · 5200 × 2560 mm']]}},
  {l:['04','On site'],g:{c:3,i:[['tm-ph-0994.jpg','Entrance arch'],['tm-ph-0874.jpg','Entrance arch, detail'],['tm-ph-0864.jpg','DJ booth, tiger'],['tm-ph-0908.jpg','DJ booth, Live Love Local'],['tm-ph-0987.jpg','Courtyard wall'],['tm-ph-0988.jpg','Ring bench']]}},
  {l:['05','Also for Life & Brand'],g:{c:2,i:[['bc-camps.jpg',"Entrance mural proposal, Tiger's Milk Camps Bay"],['bc-harbour.jpg','Wave wall entrance, Harbour House']]}}
  ]},
@@ -818,11 +818,11 @@ const FL=['b1-03','b1-02','b1-09','b1-04','b1-07','b1-05','b1-06','b1-01','b1-08
 const FLN={'b1-01':'Corona crest','b1-02':'Skeleton hand & bottle','b1-03':'Tiger & skull','b1-04':'Drum kit','b1-05':'Horns & snake','b1-06':'Eye & serpent','b1-07':'Guitar & pick','b1-08':'Eight ball & friends','b1-09':'Kloof Street 55','b1-10':'Palm frond','b2-1':'Line mural study','b2-2':'Rock on','b2-3':'Flash sheet, line','b2-4':'Matches, bottle & amp','b2-5':'Skulls & guitar','b2-6':'Cassette logotype'};
 $('#fgrid').innerHTML=FL.map((f,i)=>`<button class="fl" type="button" style="--t:${i%2?.6:-.6}deg" ${lbattr('tm-'+f+'.jpg',FLN[f],"Tiger's Milk flash sheet")}>${im('tm-'+f+'.jpg',FLN[f])}</button>`).join('');
 const WL=[
- ['Entrance arch','Wall 01','The welcome: skull, guitar and drum kit around the arch, with the neon sign above.','tm-lay-main_entrance.jpg',[['Surface','5212 × 2750 mm front · 1386 mm side'],['Area','3.98 m²'],['Finish','Painted mural, two colours']],[['tm-ph-0994.jpg','Entrance arch at night',1],['tm-ph-0874.jpg','Skull and guitar'],['tm-ph-0979.jpg','Arch, day']]],
- ['DJ booth','Wall 02','Ten metres of wall broken into three panels around the TV: Live Love Local, the microphone, and the tiger.','tm-lay-djbooth.jpg',[['Surface','10 200 × 2560 mm'],['Area','9.81 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0864.jpg','The tiger: Great meals, cold beers'],['tm-ph-0908.jpg','Live Love Local'],['tm-ph-0981.jpg','The gate']]],
+ ['Entrance arch','Wall 01','The welcome: skull, guitar and drum kit around the arch, with the neon sign above.','tm-lay-main_entrance.jpg',[['Surface','5212 × 2750 mm front · 1386 mm side'],['Area','3.98 m²'],['Finish','Painted mural, two colours']],[['tm-ph-0994.jpg','Entrance arch at night',1],['tm-ph-0874.jpg','Skull and guitar'],['tm-ph-0979.jpg','Arch, day'],['tm-ph-0981.jpg','The gate and drum kit']]],
+ ['DJ booth','Wall 02','Ten metres of wall broken into three panels around the TV: Live Love Local, the microphone, and the tiger.','',[['Surface','10 200 × 2560 mm'],['Area','9.81 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0864.jpg','The tiger: Great meals, cold beers'],['tm-ph-0908.jpg','Live Love Local']]],
  ['Courtyard','Wall 03','Line work and the Corona crest across the slatted courtyard wall, behind the ring bench.','tm-lay-courtyard.jpg',[['Surface','5200 × 2560 mm'],['Area','4.64 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0985.jpg','Courtyard wall',1],['tm-ph-0987.jpg','Corona crest',1]]]
 ];
-$('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div><p class="fig m"><span>Fig. A</span>Surface layout, as signed off · drawn to scale</p><button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button><p class="fig m"><span>Fig. B</span>As painted on site · by hand</p><div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
+$('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div>${w[3]?`<p class="fig m"><span>Fig. A</span>Surface layout, as signed off · drawn to scale</p><button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button>`:''}<p class="fig m"><span>Fig. B</span>As painted on site · by hand</p><div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
 
 /* ================= spatial: Agoda highlights; graphic: publications; web: site rows ================= */
 $('#ag4').innerHTML=[['elev-anchor-l27.jpg','"See the world for less" anchor wall · elevation, level 27','el'],['agoda-0094.jpg','See the world for less, as built',''],['agoda-0061.jpg','Bridging the world through travel',''],['agoda-0066.jpg','Creating connections through travel','']].map(x=>`<figure class="${x[2]?'wide':''}" style="${x[2]?'grid-column:1/-1':''}"><button type="button" class="${x[2]}" ${lbattr(x[0],x[1],'Agoda One Bangkok · Inhouse Design Studio')}>${im(x[0],x[1])}</button><figcaption>${esc(x[1])}</figcaption></figure>`).join('');
@@ -1088,7 +1088,7 @@ gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},sc
  }
 
  /* BlurText: section introductions arrive word by word out of a soft blur */
- const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('svg,img'))walk(c)});walk(el);return $$('.w',el)};
+ const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='zw';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('svg,img'))walk(c)});walk(el);return [...el.querySelectorAll('.zw')]};
  $$('.lede').forEach(el=>{const ws=words(el);gsap.set(ws,{opacity:0,y:6,filter:'blur(5px)'});let done=false;const go=()=>{if(done)return;done=true;gsap.to(ws,{opacity:1,y:0,filter:'blur(0px)',duration:.6,ease:'power3.out',stagger:.006,clearProps:'opacity,transform,filter'})};ScrollTrigger.create({trigger:el,start:'top 88%',onEnter:go,onEnterBack:go,onLeave:go,onRefresh:t=>{if(t.progress>0)go()}})});
 
  /* CountUp: numbers in the fact rows count up the first time they're seen */
@@ -1097,9 +1097,9 @@ gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},sc
 
  /* AnimatedContent: the project window rises in and its contents follow in sequence */
  const _openW=openW;openW=function(s,push){const was=pw.classList.contains('on');_openW(s,push);if(!pw.classList.contains('on'))return;
-  const sh=$('.sheet',pw),bd=$('.bd',pw);
+  const sh=pw.querySelector('.sheet'),bd=pw.querySelector('.bd');
   if(!was){gsap.fromTo(bd,{opacity:0},{opacity:1,duration:.45,ease:'power2.out',clearProps:'opacity'});gsap.fromTo(sh,{y:70,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',clearProps:'transform,opacity'})}
-  gsap.from($$('.hd>*,.hero',pwb),{y:26,opacity:0,filter:'blur(6px)',duration:.9,ease:'expo.out',stagger:.05,delay:was?0:.12,clearProps:'transform,opacity,filter'})};
+  gsap.from(pwb.querySelectorAll('.hd>*,.hero'),{y:26,opacity:0,filter:'blur(6px)',duration:.9,ease:'expo.out',stagger:.05,delay:was?0:.12,clearProps:'transform,opacity,filter'})};
 
  /* FadeContent: lightbox images settle in instead of snapping */
  lbi.addEventListener('load',()=>{if(lb.classList.contains('on'))gsap.fromTo(lbi,{opacity:0,scale:.97},{opacity:1,scale:1,duration:.55,ease:'expo.out',clearProps:'transform,opacity'})});
