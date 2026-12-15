@@ -15,7 +15,8 @@
 :root{--paper:#EBEAE1;--deep:#E0DED2;--ink:#0B0B0A;--grey:#6E6C63;--hair:#CFCDBF;--red:#CE3903;--night:#121211;--night2:#1B1B19;--ez:cubic-bezier(.16,1,.3,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font:17px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip;cursor:none}
+body{font:17px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+html.cur-on body{cursor:none}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
@@ -248,6 +249,7 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
 .wl .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;border-top:1px solid #34332F;padding-top:14px}
 .wl .spec span:nth-child(odd){color:#8F8D84}
 .wl .lay{background:#fff;padding:10px;margin:0 0 18px}
+.wl .fig{margin:0 0 10px;color:#8F8D84;display:flex;gap:12px}.wl .fig span{color:var(--red);white-space:nowrap;flex:none}
 .wl .lay img{width:100%}
 .wl .ph{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px}
 .wl .ph button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;overflow:hidden;aspect-ratio:3/4;background:#1E1E1C}
@@ -387,9 +389,9 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  header{padding:14px 18px}header nav{display:none}.menu{display:block}.hr .clk{display:none}.fun{padding:5px 10px 5px 9px}.fun .fsw{display:none}
  #nm{left:16px;top:12vh}#ihand{right:4vw;top:auto;bottom:30vh;width:44vw}.ilede{right:18px;bottom:150px;font-size:26px}.clk{display:none}.imeta{left:18px;right:18px;gap:6px 18px;max-width:none;bottom:24px}.iscroll{display:none}.vidwrap .cap{left:18px;right:18px;bottom:24px}.isowrap{left:50%;top:44%;width:86vw}.legend{top:auto;bottom:20px;transform:none;left:18px;right:18px;width:auto;flex-direction:row;gap:10px}.legend li{grid-template-columns:1fr}.legend .n{display:none}.legend b{font-size:13px}.legend .dim{display:none}.isonote{display:none}.isohd{left:18px;right:18px;top:64px}
  .prof,.chop,.about{padding-left:18px;padding-right:18px}.prof h2,.prof .lede,.prof .acts,.prof .facts,.chop h2,.chop .lede,.about .phil,.about .bio,.tl,.tools{grid-column:1/-1}.tl{grid-row:auto}
- .card{padding:66px 12px 12px}.card .in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:14px}.card .ds{display:none}.card .tb{display:none}
+ .card{padding:66px 12px 12px}.card .in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:14px}.card .ds{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin-top:10px}.card .tb{display:none}
  .work .intro,.disc,.crumbs,.worn,.lz-sec,.flash,.walls,.bench,.td,.subhd,.proj{padding-left:18px;padding-right:18px}.subhd p:not(.kick){grid-column:1/-1}.ag4{grid-template-columns:1fr 1fr}.wrows{margin:0 18px;padding:0}.wrow{grid-template-columns:1fr}
- .tee{grid-template-columns:1fr;padding:0 18px 8vh}.wcols{grid-template-columns:1fr 1fr}.wcol:nth-child(3){display:none}
+ .tee{grid-template-columns:1fr;padding:0 18px 8vh}.wcols{grid-template-columns:1fr 1fr}.wcol:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;margin-top:0}
  .wall{grid-template-columns:1fr 1fr}.nls{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-template-columns:1fr}
  .wl{grid-template-columns:1fr}.bench{grid-template-columns:1fr}
  .disc a{grid-template-columns:40px minmax(0,1fr)}.disc a .m:last-child{display:none}
@@ -397,6 +399,59 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  footer{padding:10vh 18px 22px}footer .fh{width:46vw;opacity:.5}
  .lb{flex-direction:column;gap:18px}.lb img{max-width:90vw;max-height:62vh}
  .pw .sheet{top:0;width:100vw;border:0}.pw .bar{padding:12px 16px}.pw .body{padding:32px 16px 60px}.pw .sum,.pw .meta{grid-column:1/-1}.blk>.lab,.blk>.con{grid-column:1/-1}.blk ul.ls{grid-template-columns:1fr}.gal{--c:1!important}.site{grid-template-columns:1fr}.strip figure img{height:320px}
+}
+
+/* ---- header extras ---- */
+.hbtn{all:unset;cursor:pointer}
+.hbtn,.hcv{position:relative;white-space:nowrap}
+.hbtn::after,.hcv::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ez)}
+.hbtn:hover::after,.hcv:hover::after,.hbtn:focus-visible::after{transform:scaleX(1)}
+.mnav .mix{all:unset;cursor:pointer;font-size:44px;letter-spacing:-.04em;line-height:1.1;color:var(--red)}
+.iscroll{display:flex;gap:18px;align-items:center}
+.iscroll .skip,.iscroll button{all:unset;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:1px}
+.iscroll .skip:hover,.iscroll button:hover{color:var(--ink)}
+/* ---- drawing index ---- */
+.ix{position:fixed;inset:0;z-index:130;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;background-image:linear-gradient(rgba(11,11,10,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,10,.045) 1px,transparent 1px);background-size:40px 40px}
+.ix[hidden]{display:none}
+.ix-hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 40px;border-bottom:1px solid var(--ink)}
+.ix-hd .ix-rev{color:var(--grey);margin-right:auto;margin-left:24px}
+.ix-hd button{all:unset;cursor:pointer;border:1px solid var(--ink);padding:8px 12px}
+.ix-hd button:hover,.ix-hd button:focus-visible{background:var(--ink);color:var(--paper)}
+.ix-in{flex:1;min-height:0;display:flex;flex-direction:column;padding:28px 40px 20px;max-width:1640px;width:100%;margin:0 auto}
+.ix-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.ix-top h2{margin:0;font-weight:500;font-size:clamp(44px,6vw,96px);line-height:.9;letter-spacing:-.05em}
+.ix-f{display:flex;flex-wrap:wrap;gap:6px}
+.ix-f button{all:unset;cursor:pointer;border:1px solid var(--hair);padding:7px 11px;background:var(--paper)}
+.ix-f button:hover{border-color:var(--ink)}
+.ix-f button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ix-f button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ix-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+.ix-list{list-style:none;margin:0;padding:0;overflow-y:auto;border-top:1px solid var(--ink);overscroll-behavior:contain}
+.ix-list li.hide{display:none}
+.ix-list a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:11px 6px 11px 0;border-bottom:1px solid var(--hair);transition:padding .4s var(--ez),background .3s}
+.ix-list .n{color:var(--red);font:11px 'JetBrains Mono',monospace}
+.ix-list b{font-weight:500;font-size:clamp(22px,2vw,30px);letter-spacing:-.035em;line-height:1.05}
+.ix-list .y{color:var(--grey);font:11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.ix-list .k{grid-column:2/4;color:#4A4943;font-size:14.5px}
+.ix-list .th{display:none}
+.ix-list a:hover,.ix-list a:focus-visible,.ix-list a.sel{padding-left:12px;background:rgba(11,11,10,.04);outline:none}
+.ix-list a:hover b,.ix-list a.sel b{color:var(--red)}
+.ix-pv{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.ix-im{flex:1;min-height:0;border:1px solid var(--ink);background:var(--deep);overflow:hidden}
+.ix-im img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s}
+.ix-im img.ct{object-fit:contain;padding:4%;box-sizing:border-box}
+.ix-pv figcaption{display:flex;justify-content:space-between;gap:16px;color:var(--grey)}
+.ix-ft{display:flex;justify-content:space-between;gap:16px;margin:14px 0 0;color:var(--grey)}
+.ix-ft a{color:var(--ink);border-bottom:1px solid var(--ink)}
+@media (max-width:820px){
+ .ix-hd{padding:12px 16px}.ix-hd .ix-rev{display:none}
+ .ix-in{padding:18px 16px 14px}
+ .ix-body{grid-template-columns:1fr}.ix-pv{display:none}
+ .ix-list a{grid-template-columns:64px minmax(0,1fr);padding:12px 0}
+ .ix-list .th{display:block;grid-row:1/4;width:64px;height:64px;object-fit:cover;border:1px solid var(--ink);align-self:start}
+ .ix-list .n{display:none}.ix-list .k{grid-column:2}.ix-list .y{grid-column:2}
+ .iscroll{display:none}
+ header .ixo,header .hcv{display:none}
 }
 .spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
 .w{display:inline-block}
@@ -411,10 +466,19 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
 <header class="m">
  <a class="mk" href="#top" aria-label="Zayne Rodel, back to top"><svg viewBox="0 0 535 600" aria-hidden="true"><use href="#hand"/></svg><span>Zayne Rodel</span></a>
  <nav aria-label="Sections"><a href="#work">Work</a><a href="#spatial">Spatial &amp; Murals</a><a href="#graphic">Graphic Art &amp; Illustration</a><a href="#web">Web</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
- <span class="hr"><span class="clk">Cape Town <span id="clock">--:--</span></span><a class="fun" href="https://zayne96.github.io/zayne-portfolio-play/os.html"><span class="fd" aria-hidden="true"></span><span class="fsw">Switch to </span>fun mode</a></span>
+ <span class="hr"><button type="button" class="ixo hbtn" aria-haspopup="dialog" aria-controls="ix">Index</button><a class="hcv" href="Zayne_Rodel_CV.pdf" target="_blank" rel="noopener">CV ↓</a><span class="clk">Cape Town <span id="clock">--:--</span></span><a class="fun" href="https://zayne96.github.io/zayne-portfolio-play/os.html"><span class="fd" aria-hidden="true"></span><span class="fsw">Switch to </span>fun mode</a></span>
  <button class="menu m" type="button" id="menu" aria-expanded="false" aria-controls="mnav">Menu</button>
 </header>
-<nav class="mnav" id="mnav" aria-label="Sections"><button class="m" type="button" id="mclose">Close</button><a href="#work">Work</a><a href="#spatial">Spatial &amp; Murals</a><a href="#graphic">Graphic Art &amp; Illustration</a><a href="#web">Web</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="mnav" id="mnav" aria-label="Sections"><button class="m" type="button" id="mclose">Close</button><button type="button" class="ixo mix">Index of work</button><a class="mix" href="Zayne_Rodel_CV.pdf" target="_blank" rel="noopener" style="font-size:22px;color:inherit">Download CV ↓</a><a href="#work">Work</a><a href="#spatial">Spatial &amp; Murals</a><a href="#graphic">Graphic Art &amp; Illustration</a><a href="#web">Web</a><a href="#three-d">3D</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<div class="ix" id="ix" role="dialog" aria-modal="true" aria-labelledby="ixt" hidden>
+ <div class="ix-hd m"><span>ZR / Drawing index</span><span class="ix-rev">Rev 02 · 2016–2026</span><button type="button" id="ixx">Close · Esc</button></div>
+ <div class="ix-in">
+  <div class="ix-top"><h2 id="ixt">Index of work</h2><div class="ix-f m" role="group" aria-label="Filter by discipline"><button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="spatial" aria-pressed="false">Spatial &amp; murals</button><button type="button" data-f="graphic" aria-pressed="false">Graphic art &amp; illustration</button><button type="button" data-f="web" aria-pressed="false">Web</button><button type="button" data-f="three-d" aria-pressed="false">3D</button></div></div>
+  <div class="ix-body"><ol class="ix-list" id="ixl"></ol><figure class="ix-pv" aria-hidden="true"><div class="ix-im"><img id="ixp" alt=""></div><figcaption class="m"><span id="ixn"></span><span id="ixc"></span></figcaption></figure></div>
+  <p class="ix-ft m"><span id="ixcount"></span><a href="Zayne_Rodel_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a></p>
+ </div>
+</div>
 
 <main id="top">
 <section id="open" aria-label="Introduction">
@@ -442,8 +506,8 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
   <h1 id="nm" aria-label="Zayne Rodel"><span class="ln">Zayne</span><span class="ln">Rodel</span></h1>
   <div id="ihand" aria-hidden="true"><svg id="ihandsvg" viewBox="0 0 535 600"><g class="base"></g><g class="trace"></g></svg></div>
   <p class="ilede">I design it.<br>Then I build it.</p>
-  <div class="imeta m"><span><b>Designer &amp; Webflow developer</b></span><span>Inhouse Design Studio</span><span>Spatial · Graphic art &amp; illustration · Web · 3D</span><span>Cape Town · since 2016</span></div>
-  <span class="iscroll m">Scroll ↓</span>
+  <div class="imeta m"><span><b>Multidisciplinary designer &amp; developer</b></span><span>Inhouse Design Studio</span><span>Spatial · Graphic art &amp; illustration · Web · 3D</span><span>Cape Town · since 2016</span></div>
+  <span class="iscroll m"><span class="sd">Scroll ↓</span><a href="#work" class="skip">Skip to the work</a><button type="button" class="ixo">Index</button></span>
  </div>
 </section>
 
@@ -455,8 +519,8 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <div class="facts m">
   <div><b>10</b><span>Years in design · since 2016</span></div>
   <div><b>8</b><span>Years in-house, apparel</span></div>
-  <div><b>4</b><span>Webflow sites, design &amp; build</span></div>
-  <div><b>18 m²</b><span>Murals painted by hand</span></div>
+  <div><b>74</b><span>Page workplace fit-out guide · Agoda</span></div>
+  <div><b>18.4 m²</b><span>Murals painted by hand · Tiger's Milk</span></div>
  </div>
 </section>
 
@@ -599,7 +663,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
  <a class="big" href="mailto:zayne.rodel@gmail.com">zayne.rodel@gmail.com</a>
  <div class="rw">
   <div class="m" style="display:flex;gap:28px;flex-wrap:wrap"><a href="https://www.instagram.com/zayne_rodel/" target="_blank" rel="noopener">Instagram ↗</a><a href="#top">Back to top ↑</a></div>
-  <div class="tb m"><span>Project</span><span>Portfolio</span><span>Drawn &amp; built by</span><span>Zayne Rodel</span><span>Rev</span><span>Beta · 2026</span></div>
+  <div class="tb m"><span>Project</span><span>Portfolio</span><span>Drawn &amp; built by</span><span>Zayne Rodel</span><span>Rev</span><span>02 · 2026</span></div>
  </div>
  <p class="m" style="margin:28px 0 0;color:#6E6C63">© 2026 Zayne Rodel. All work shown is the property of its respective owners and is displayed for portfolio purposes only. Not for reuse or reproduction.</p>
 </footer>
@@ -610,7 +674,7 @@ model-viewer{width:100%;height:68vh;min-height:420px;background:linear-gradient(
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwt">
  <div class="bd" id="pwbd"></div>
  <div class="sheet" id="pws" data-lenis-prevent>
-  <div class="bar"><span class="m" id="pwk"></span><div class="nav"><button type="button" id="pwprev" aria-label="Previous project">←</button><button type="button" id="pwnext" aria-label="Next project">→</button><button type="button" id="pwx">Close · Esc</button></div></div>
+  <div class="bar"><span class="m" id="pwk"></span><div class="nav"><button type="button" id="pwshare" aria-label="Copy a link to this project">Copy link</button><button type="button" id="pwprev" aria-label="Previous project">←</button><button type="button" id="pwnext" aria-label="Next project">→</button><button type="button" id="pwx">Close · Esc</button></div></div>
   <div class="body" id="pwb"></div>
  </div>
 </div>
@@ -694,21 +758,22 @@ softco:{k:'Soft&Co · Brand · Web · Deck',t:'Soft&Co',img:'card-softco.jpg',
  {l:['03','Flip-disc pattern sets'],p:['Pattern tests for a reception flip-disc wall: every disc animated to flip on cue.'],vid:['3d-flipdisc.mp4','3d-flipdisc.jpg']}
  ]}
 };
-const ORDER=['agoda','apparel','tigers-milk','websites','softco','3d'];
+const ORDER=['agoda','tigers-milk','apparel','softco','websites','3d'];
 const SITES=[['Inhouse Design Studio','https://www.inhouse.ws','inhouse.ws','The studio’s own site: projects, services and team.'],['Soft&Co','https://www.softandco.co.za','softandco.co.za','Curated furniture and interiors, carrying the identity I designed.'],['Altura','https://alturaproperty.webflow.io','alturaproperty.webflow.io','A property business: listings-led layout with a CMS.'],['Insitu Architecture','https://insitu-e2cb33.webflow.io','insitu-e2cb33.webflow.io','An architecture practice: projects first, quiet type.']];
 
 /* ================= project sheets on the homepage ================= */
 const P=[
  {s:'agoda',n:'01',k:'Spatial graphics · Inhouse',t:'Agoda One Bangkok',img:'card-timeline.jpg',d:"Graphics for Agoda's new Bangkok office. The centrepiece is a timeline wall I mapped disc by disc, from layout to exploded views and fabrication drawings, plus anchor walls, artwork series and two publications.",tb:[['Client','Agoda'],['Studio','Inhouse Design Studio'],['Scope','Spatial graphics · Publication'],['Year','2026']]},
- {s:'apparel',n:'02',k:'Graphic art · Lizzard & Lizzy',t:'Lizzard & Lizzy',img:'lz-ph-backprint.jpg',d:'Eight years as the graphic artist behind two adventure apparel brands: prints, repeats, badges, accessories, packaging, catalogues and newsletters.',tb:[['Brands','Lizzard · Lizzy'],['Role','Graphic artist, in-house'],['Scope','Apparel · Accessories · Print · Marketing'],['Years','2016–2024']]},
- {s:'tigers-milk',n:'03',k:'Illustration & murals · Inhouse',t:"Tiger's Milk, Kloof Street",img:'tm-art-tiger-skull.jpg',ct:1,dark:1,d:'A rock-bar identity drawn like a tattoo flash sheet, then painted by hand across the entrance arch, the DJ booth and the courtyard.',tb:[['Client','Life & Brand'],['Studio','Inhouse Design Studio'],['Scope','Illustration · Murals · Ring bench'],['Year','2026']]},
- {s:'websites',n:'04',k:'Web · Inhouse',t:'Four sites, one designer-developer',sites:1,d:'Inhouse, Soft&Co, Altura and Insitu: four related businesses, designed and built in Webflow by me.',tb:[['Clients','Inhouse · Soft&Co · Altura · Insitu'],['Scope','Web design · Webflow build'],['Role','Design and development'],['Year','2025–2026']]},
- {s:'softco',n:'05',k:'Brand & web · Inhouse',t:'Soft&Co',img:'card-softco.jpg',ct:1,bg:'#F8ECD4',d:'One client, three disciplines: the identity, the website that carries it, and the sales deck that sells it.',tb:[['Client','Soft&Co'],['Scope','Brand · Web · Deck'],['Built in','Webflow'],['Year','2026']]},
+ {s:'tigers-milk',n:'02',k:'Illustration & murals · Inhouse',t:"Tiger's Milk, Kloof Street",img:'tm-art-tiger-skull.jpg',ct:1,dark:1,d:'A rock-bar identity drawn like a tattoo flash sheet, then painted by hand across the entrance arch, the DJ booth and the courtyard.',tb:[['Client','Life & Brand'],['Studio','Inhouse Design Studio'],['Scope','Illustration · Murals · Ring bench'],['Year','2026']]},
+ {s:'apparel',n:'03',k:'Graphic art · Lizzard & Lizzy',t:'Lizzard & Lizzy',img:'lz-ph-backprint.jpg',d:'Eight years as the graphic artist behind two adventure apparel brands: prints, repeats, badges, accessories, packaging, catalogues and newsletters.',tb:[['Brands','Lizzard · Lizzy'],['Role','Graphic artist, in-house'],['Scope','Apparel · Accessories · Print · Marketing'],['Years','2016–2024']]},
+ {s:'softco',n:'04',k:'Brand & web · Inhouse',t:'Soft&Co',img:'card-softco.jpg',ct:1,bg:'#F8ECD4',d:'One client, three disciplines: the identity, the website that carries it, and the sales deck that sells it.',tb:[['Client','Soft&Co'],['Scope','Brand · Web · Deck'],['Built in','Webflow'],['Year','2026']]},
+ {s:'websites',n:'05',k:'Web · Inhouse',t:'Four sites, one designer-developer',sites:1,d:'Inhouse, Soft&Co, Altura and Insitu: four related businesses, designed and built in Webflow by me.',tb:[['Clients','Inhouse · Soft&Co · Altura · Insitu'],['Scope','Web design · Webflow build'],['Role','Design and development'],['Year','2025–2026']]},
  {s:'3d',n:'06',k:'3D & motion · Inhouse',t:'3D & motion',img:'card-splitflap.jpg',vid:'3d-module-turntable.mp4',poster:'3d-module-poster.jpg',ct:1,bg:'#37383C',dark:1,d:'Split-flap and flip-disc displays and the Agoda anchor piece, modelled and animated in Blender, every part engineered to move like the real mechanism.',tb:[['Tools','Blender'],['Pieces','Split-flap · Flip-disc · Anchor piece'],['Year','2026']]}
 ];
 $('#cards').innerHTML=P.map(p=>`<article class="card${p.dark?' dark':''}"><div class="in">${p.sites?`<div class="pic list"><div class="sites">${SITES.map((x,j)=>`<a href="${x[1]}" target="_blank" rel="noopener"><span class="m">0${j+1}</span><b>${esc(x[0])}</b><span class="m">${esc(x[2])} ↗</span></a>`).join('')}</div></div>`:`<a class="pic${p.ct?' ct':''}" href="#/${p.s}" data-cur="Open"${p.bg?` style="background:${p.bg}"`:''} aria-label="Open ${esc(p.t)}">${p.vid?`<video src="img/${p.vid}" poster="img/${p.poster}" muted loop playsinline autoplay preload="metadata" aria-label="A single split-flap module turning slowly"></video>`:im(p.img,p.t)}</a>`}<div class="txt"><div><p class="kick m" style="margin:0 0 18px">${p.n} / 06 — ${esc(p.k)}</p><h3 class="hx">${esc(p.t)}</h3><p class="ds">${esc(p.d)}</p></div><div style="display:flex;flex-direction:column;gap:22px"><div class="tb m">${p.tb.map(r=>`<span>${esc(r[0])}</span><span>${esc(r[1])}</span>`).join('')}</div><a class="btn open" href="#/${p.s}">Open project →</a></div></div></div></article>`).join('');
 
 if(reduce)$$('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+else if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{rootMargin:'150px'});$$('main video[autoplay]').forEach(v=>vo.observe(v))}
 const B=[['bc-nocturnum.jpg','Nocturnum wine label','Packaging'],['bc-powr-jersey.jpg','Esports jersey','Power Esports · merch'],['bc-logos.jpg','Logo design','Six client marks'],['bc-gizzu.jpg','Power station box','Gizzu · packaging'],['bc-hermanus.jpg','Lager & pale ale labels','Hermanus Brewery'],['bc-powr-caps.jpg','Caps','Power Esports · merch'],['bc-eleva.jpg','Brand direction','Eleva'],['bc-gds-post.jpg','Social campaign','Garage Door Solutions · Jersey'],['bc-bgr-team.jpg','Social campaign','BGR · Jersey'],['bc-court.jpg','Court graphics','65 Ave St Charles · floor artwork'],['bc-terrazzo.jpg','Reclaimed terrazzo plaque','Agoda · sustainability'],['bc-harbour.jpg','Wave wall entrance','Harbour House'],['bc-coffee.jpg','Powered by Coffee tag','Agoda · sustainability'],['bc-camps.jpg','Entrance mural proposal',"Tiger's Milk Camps Bay"],['bc-recycle.jpg','Recycling station guidance','Agoda · sustainability'],['bc-voxly.jpg','Brand identity','Voxly'],['bc-vegan.jpg','Plant-based shelf clip','Agoda · sustainability'],['bc-brunch.jpg','Brunch menu','Menu design'],['bc-gds.jpg','25 years','Garage Door Solutions · Jersey']];
 $('#cgrid').innerHTML=B.map((b,i)=>`<button class="crumb" type="button" style="--t:${i%2?.8:-.8}deg" ${lbattr(b[0],b[1],b[2])}>${im(b[0],b[1]+', '+b[2])}<span class="c m"><span>${esc(b[1])}</span><span>${esc(b[2])}</span></span></button>`).join('');
 
@@ -757,7 +822,7 @@ const WL=[
  ['DJ booth','Wall 02','Ten metres of wall broken into three panels around the TV: Live Love Local, the microphone, and the tiger.','tm-lay-djbooth.jpg',[['Surface','10 200 × 2560 mm'],['Area','9.81 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0864.jpg','The tiger: Great meals, cold beers'],['tm-ph-0908.jpg','Live Love Local'],['tm-ph-0981.jpg','The gate']]],
  ['Courtyard','Wall 03','Line work and the Corona crest across the slatted courtyard wall, behind the ring bench.','tm-lay-courtyard.jpg',[['Surface','5200 × 2560 mm'],['Area','4.64 m²'],['Finish','Graffiti on textured black wall']],[['tm-ph-0985.jpg','Courtyard wall',1],['tm-ph-0987.jpg','Corona crest',1]]]
 ];
-$('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div><button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button><div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
+$('#walls').insertAdjacentHTML('beforeend',WL.map(w=>`<div class="wl"><div class="meta"><p class="kick m">${w[1]}</p><h4>${esc(w[0])}</h4><p>${esc(w[2])}</p><div class="spec m">${w[4].map(s=>`<span>${s[0]}</span><span>${esc(s[1])}</span>`).join('')}</div></div><div><p class="fig m"><span>Fig. A</span>Surface layout, as signed off · drawn to scale</p><button class="lay" type="button" style="all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px;margin:0 0 14px" ${lbattr(w[3],w[0]+' · surface layout','Artwork placed to scale, with paint and texture specified')}>${im(w[3],w[0]+' surface layout')}</button><p class="fig m"><span>Fig. B</span>As painted on site · by hand</p><div class="ph" style="--n:${w[5].length}">${w[5].map(p=>`<button type="button" class="${p[2]?'w':''}" ${lbattr(p[0],p[1],"Tiger's Milk, "+w[0])}>${im(p[0],p[1])}</button>`).join('')}</div></div></div>`).join(''));
 
 /* ================= spatial: Agoda highlights; graphic: publications; web: site rows ================= */
 $('#ag4').innerHTML=[['elev-anchor-l27.jpg','"See the world for less" anchor wall · elevation, level 27','el'],['agoda-0094.jpg','See the world for less, as built',''],['agoda-0061.jpg','Bridging the world through travel',''],['agoda-0066.jpg','Creating connections through travel','']].map(x=>`<figure class="${x[2]?'wide':''}" style="${x[2]?'grid-column:1/-1':''}"><button type="button" class="${x[2]}" ${lbattr(x[0],x[1],'Agoda One Bangkok · Inhouse Design Studio')}>${im(x[0],x[1])}</button><figcaption>${esc(x[1])}</figcaption></figure>`).join('');
@@ -829,6 +894,36 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  if(pw.classList.contains('on'))closeW();
  goTo(h)});
 
+/* share: each project has its own URL with a proper title and preview image */
+$('#pwshare').addEventListener('click',async()=>{if(!cur)return;const url=new URL('work/'+cur+'/',location.href).href,b=$('#pwshare');
+ try{await navigator.clipboard.writeText(url);b.textContent='Copied'}catch(e){prompt('Link to this project',url)}setTimeout(()=>{b.textContent='Copy link'},1600)});
+
+/* ================= drawing index: every project and chapter on one sheet, filterable ================= */
+{
+ const ix=$('#ix'),ixl=$('#ixl'),ixp=$('#ixp');let ixLast=null;
+ const yr=s=>{const r=(W[s]&&W[s].meta||[]).find(m=>/^year/i.test(m[0]));return r?r[1]:''};
+ const D={agoda:'spatial graphic','tigers-milk':'spatial graphic',apparel:'graphic',softco:'web graphic',websites:'web','3d':'three-d'};
+ const rows=P.map(p=>({href:'#/'+p.s,n:p.n,t:p.t,k:p.k,y:yr(p.s),img:p.img||p.poster||'sc-dk-01.jpg',ct:!!p.ct,f:D[p.s]||''}))
+  .concat([
+   {href:'#wall',n:'—',t:'The print wall',k:'21 apparel prints, as they went to market',y:'2016–2024',img:'lz-pr-crab.jpg',f:'graphic'},
+   {href:'#crumbs',n:'—',t:'Extra breadcrumbs',k:'Labels, merch, logos and proposals from along the way',y:'Archive',img:'bc-nocturnum.jpg',f:'graphic'}]);
+ ixl.innerHTML=rows.map((r,i)=>`<li data-f="${r.f}"><a href="${r.href}" data-i="${i}"><span class="n">${r.n}</span><img class="th" src="img/${r.img}" alt="" loading="lazy"><b>${esc(r.t)}</b><span class="y">${esc(r.y)}</span><span class="k">${esc(r.k)}</span></a></li>`).join('');
+ const links=$$('#ixl a');
+ const show=i=>{const r=rows[i];links.forEach((a,j)=>a.classList.toggle('sel',j===i));ixp.classList.toggle('ct',r.ct);if(!ixp.src.endsWith(r.img)){ixp.style.opacity=0;ixp.onload=()=>{ixp.style.opacity=1};ixp.src='img/'+r.img}$('#ixn').textContent=r.n==='—'?'Chapter':'Sheet '+r.n;$('#ixc').textContent=r.k};
+ links.forEach((a,i)=>{a.addEventListener('pointerenter',()=>show(i));a.addEventListener('focus',()=>show(i));a.addEventListener('click',()=>closeIx(false))});
+ const count=()=>{const n=$$('#ixl li:not(.hide)').length;$('#ixcount').textContent=`${n} of ${rows.length} entries · selected work 2016–2026`};
+ $$('.ix-f button').forEach(b=>b.addEventListener('click',()=>{$$('.ix-f button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
+  $$('#ixl li').forEach(li=>li.classList.toggle('hide',b.dataset.f!=='all'&&!li.dataset.f.split(' ').includes(b.dataset.f)));
+  const first=$$('#ixl li:not(.hide) a')[0];if(first)show(+first.dataset.i);count()}));
+ window.openIx=()=>{ixLast=document.activeElement;$('.mnav')&&$('.mnav').classList.remove('on');ix.hidden=false;document.body.classList.add('lock');lenis&&lenis.stop();show(0);count();
+  if(window.gsap&&!reduce){gsap.fromTo(ix,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.7,ease:'expo.inOut',clearProps:'clipPath'});gsap.from('#ixl li',{x:-16,opacity:0,stagger:.03,duration:.6,ease:'expo.out',delay:.25,clearProps:'transform,opacity'})}
+  $('#ixx').focus()};
+ const closeIx=(restore=true)=>{if(ix.hidden)return;ix.hidden=true;document.body.classList.remove('lock');if(lenis&&!pw.classList.contains('on'))lenis.start();if(restore&&ixLast)ixLast.focus({preventScroll:true})};
+ $$('.ixo').forEach(b=>b.addEventListener('click',openIx));$('#ixx').addEventListener('click',()=>closeIx());
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ix.hidden){e.stopImmediatePropagation();closeIx()}
+  else if(!ix.hidden&&e.key==='Tab'){const f=$$('#ix button,#ix a').filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+}
+
 /* ================= cursor ================= */
 const curEl=$('.cur'),curl=$('#curl'),peek=$('#peek'),pimg=$('#pimg');
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
@@ -838,6 +933,7 @@ document.addEventListener('pointerover',e=>{const t=e.target;const z=t.closest('
  curEl.classList.toggle('lbl',!!lab&&fine);curEl.classList.toggle('link',!!l&&!lab);curl.textContent=lab;
  curEl.classList.toggle('inv',!!t.closest('.tm,.td,footer,.card.dark,.lb,.mnav'));
  if(d&&d.dataset.img){pimg.src=d.dataset.img;peek.classList.add('on')}else peek.classList.remove('on')});
+if(fine)document.documentElement.classList.add('cur-on');
 const tick=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;curEl.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(tick)};requestAnimationFrame(tick);
 
 /* ================= the shirt: four cloth renders on one hook; it swings toward the cursor ================= */
@@ -926,7 +1022,7 @@ $('.iso .eb').style.cssText+=`left:0;bottom:0;width:100%;height:${T}px;transform
 $('.iso .er').style.cssText+=`right:0;top:0;width:${T}px;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg)`;
 gsap.set(iso,{rotationX:ISO.rx,scale:1.04,y:'6%'});gsap.set(isoz,{rotationZ:ISO.rz});setGap();
 const flatW=()=>Math.min(1.5,(innerWidth-80)/wrap.offsetWidth);
-const op=gsap.timeline({scrollTrigger:{trigger:'#open',start:'top top',end:'+=340%',scrub:.8,pin:true,
+const op=gsap.timeline({scrollTrigger:{trigger:'#open',start:'top top',end:'+=260%',scrub:.8,pin:true,
  onUpdate:s=>{const p=s.progress;$('#istate').textContent=p<.42?'Exploded view':p<.66?'Assembling':p<.76?'Drawn':'Built';
   if(p>.74){if(vid.paused)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}}});
 op.to('#intro',{yPercent:-104,rotation:-2.2,ease:'power2.in',duration:.16},0)
@@ -981,23 +1077,19 @@ gsap.to(fps,{strokeDashoffset:0,ease:'none',stagger:{each:.004,from:'random'},sc
 
  if(fine){
   /* Magnet: buttons and nav links lean toward the cursor and spring back */
-  $$('.btn,header nav a,.fun').forEach(el=>{const qx=gsap.quickTo(el,'x',{duration:.7,ease:'elastic.out(1,.45)'}),qy=gsap.quickTo(el,'y',{duration:.7,ease:'elastic.out(1,.45)'});
+  $$('.btn,.fun').forEach(el=>{const qx=gsap.quickTo(el,'x',{duration:.7,ease:'elastic.out(1,.45)'}),qy=gsap.quickTo(el,'y',{duration:.7,ease:'elastic.out(1,.45)'});
    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.22);qy((e.clientY-r.top-r.height/2)*.32)});
    el.addEventListener('pointerleave',()=>{qx(0);qy(0)})});
   /* TiltedCard: project images and prints tip gently toward the cursor */
-  $$('.card .pic:not(.list),.pr').forEach(el=>{const amp=el.classList.contains('pr')?7:3.5;gsap.set(el,{transformPerspective:el.classList.contains('pr')?700:1400});
+  $$('.card .pic:not(.list)').forEach(el=>{const amp=el.classList.contains('pr')?7:3.5;gsap.set(el,{transformPerspective:el.classList.contains('pr')?700:1400});
    const rx=gsap.quickTo(el,'rotationX',{duration:.6,ease:'power3'}),ry=gsap.quickTo(el,'rotationY',{duration:.6,ease:'power3'});
    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*amp);rx(-((e.clientY-r.top)/r.height-.5)*amp)});
    el.addEventListener('pointerleave',()=>{rx(0);ry(0)})});
  }
 
- /* ScrollVelocity feel: the print wall, flash sheet and archive lean with the speed of the scroll */
- if(lenis){const grids=$$('#wall,#fgrid,#cgrid').map(g=>gsap.quickTo(g,'skewY',{duration:.6,ease:'power3'}));
-  lenis.on('scroll',e=>{const v=gsap.utils.clamp(-2.2,2.2,(e.velocity||0)*.07);grids.forEach(q=>q(v))})}
-
  /* BlurText: section introductions arrive word by word out of a soft blur */
  const words=el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('svg,img'))walk(c)});walk(el);return $$('.w',el)};
- $$('.lede,.card .ds').forEach(el=>{const ws=words(el);gsap.from(ws,{opacity:0,y:10,filter:'blur(8px)',duration:1,ease:'power3.out',stagger:.016,clearProps:'filter',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+ $$('.lede').forEach(el=>{const ws=words(el);gsap.set(ws,{opacity:0,y:6,filter:'blur(5px)'});let done=false;const go=()=>{if(done)return;done=true;gsap.to(ws,{opacity:1,y:0,filter:'blur(0px)',duration:.6,ease:'power3.out',stagger:.006,clearProps:'opacity,transform,filter'})};ScrollTrigger.create({trigger:el,start:'top 88%',onEnter:go,onEnterBack:go,onLeave:go,onRefresh:t=>{if(t.progress>0)go()}})});
 
  /* CountUp: numbers in the fact rows count up the first time they're seen */
  $$('.facts b').forEach(b=>{const m=b.textContent.match(/^(\d+(?:\.\d+)?)(\D*)$/);if(!m)return;const to=+m[1],dec=(m[1].split('.')[1]||'').length,suf=m[2],o={v:0};
